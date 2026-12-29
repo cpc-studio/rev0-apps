@@ -36,3 +36,7 @@ A board takes apps from any git repository, folder or .zip file, not only from h
 ## index.json
 
 It lists the apps in the order a board shows them, with the SHA-256 of each file.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
