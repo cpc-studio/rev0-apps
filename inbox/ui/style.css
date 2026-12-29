@@ -1,0 +1,89 @@
+/* The Inbox's own shapes, over the app kit (rev0:kit.css): the open thread. Its lines are the kit's. */
+
+/* What stands in the way, on the first lines, beside the list's tools. */
+#notice:not(:empty) { padding: 5px 170px 0 0; }
+.reading #notice:not(:empty) { padding-right: 0; }
+#notice .k-line > span, #told .k-line > span { flex: 0 1 auto; min-width: 0; max-width: calc(100% - 24px); }
+#read-at { white-space: nowrap; }
+.field:focus-within ~ #read-at, .field:has(input:not(:placeholder-shown)) ~ #read-at { display: none; }
+/* The end of the list: how far back the mail goes, and what is older. */
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; padding: 14px 20px 6px; }
+.centre { justify-content: center; }
+
+.side .mail { overflow-wrap: anywhere; }
+.other { padding: 5px 8px; margin: 0 -8px; width: calc(100% + 16px); border-radius: 9px; }
+.other:hover { background: var(--tint); }
+
+.thread { display: flex; flex-direction: column; gap: 14px; max-width: 720px; margin: 0 auto; padding: 6px 24px 0; }
+.thread .btn { margin-top: 0; }
+.tools { gap: 2px; margin: 0 -10px; }
+/* Its people, each a chip; one the CRM knows has a dot. */
+.chips { gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 11px 0 4px; border-radius: 14px; background: var(--tint-2); color: var(--fg-secondary); font-size: 13px; font-weight: 500; }
+.chip:hover { color: var(--fg-primary); }
+.chip.crm::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
+/* A letter on the page: the last one open, the ones before it folded to a line. */
+.thread .sheet { background: none; padding: 12px 0; }
+.thread article.sheet { padding: 16px 18px; border-radius: 16px; background: var(--surface-2); box-shadow: var(--shadow-card); }
+.thread summary { list-style: none; cursor: pointer; }
+.thread summary::-webkit-details-marker { display: none; }
+.thread details.sheet { display: block; padding: 8px 18px; border-radius: 12px; }
+.thread details.sheet:not([open]):hover { background: var(--tint); }
+.thread details .read { margin-top: 10px; }
+.read a { color: var(--accent-fg); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.thread details[open] .cut { display: none; }
+.cut { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.thread .notice { margin: 0; }
+.thread time { flex: none; }
+.thread .older { margin-top: 10px; }
+.thread .older .read { margin-top: 0; }
+.sheet .k-line, .gone .k-line { margin: 0; padding-inline: 0; }
+/* What was sent, to whom: long names wrap beside the mark, not under it. */
+.gone .k-line { flex-wrap: nowrap; align-items: flex-start; }
+.gone .k-line > span { min-width: 0; overflow-wrap: anywhere; }
+/* Something folded in a mail: the ones quoted under it, the words of one you sent. */
+.thread details.words { display: block; }
+.words > summary { width: max-content; }
+.words > summary::before { content: ""; width: 5px; height: 5px; margin: 0 2px 2px 1px; border: solid var(--fg-tertiary); border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); }
+.words[open] > summary::before { transform: rotate(45deg); }
+.words > summary:hover .quiet { color: var(--fg-primary); }
+.words > .read { margin-top: 8px; padding-left: 12px; border-left: 2px solid var(--hair); }
+.sent .btn { flex: none; }
+/* Who gets the answer, a line each, then its words. */
+#mode:not(:empty) { margin-bottom: 6px; }
+.to { display: flex; align-items: flex-start; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--hair); }
+.to[hidden] { display: none; }
+.to > .quiet { flex: none; min-width: 44px; line-height: 22px; }
+.to textarea { flex: 1; min-width: 0; padding: 0; font-size: 14px; line-height: 22px; overflow-wrap: anywhere; }
+.to .btn { margin: -1px 0; }
+#told > * { padding: 7px 0 0; margin: 0; }
+.compose > textarea { margin-top: 9px; }
+.compose .bad-text { font-size: 13px; }
+.dialog .told:empty { display: none; }
+.dialog .told .k-line { margin: 0; padding: 0; }
+
+/* Beside the list the sender needs room; under an open thread they follow it. */
+@media (max-width: 900px) {
+  .side { display: none; }
+  .reading .split { flex-direction: column; overflow: auto; scrollbar-width: none; }
+  .reading .main { flex: none; overflow: visible; padding-bottom: 20px; }
+  .reading .side { display: block; width: auto; overflow: visible; border: 0; padding: 4px 24px 16px; }
+  .reading .side > .col { max-width: 672px; margin: 0 auto; padding-top: 18px; border-top: 1px solid var(--hair); }
+}
+@media (max-width: 640px) {
+  .thread { padding: 4px 14px 0; }
+  .tools { margin: 0 -8px; }
+  .chip { height: 34px; border-radius: 17px; font-size: 14px; }
+  .thread :is(article.sheet, details.sheet) { padding-inline: 14px; }
+  .thread .read { font-size: 16px; line-height: 24px; }
+  .to textarea { font-size: 16px; }
+  .words > summary { min-height: 40px; }
+  /* What leaves from where, on a line of its own above the buttons. */
+  .compose footer #goes { order: -1; flex: 1 0 100%; }
+  .compose footer [type=submit] { margin-left: auto; }
+  body:not(.reading) #notice:not(:empty) { padding: 44px 0 0; }
+  .reading .side { padding-inline: 14px; }
+}
+
+/* The addresses offered come as they are typed: no arrow. */
+input[list]::-webkit-calendar-picker-indicator { display: none !important; }

@@ -1,0 +1,142 @@
+/* The Calendar's own shapes, over the app kit (rev0:kit.css): the month, the hours, events. */
+
+/* The month's head has the steps: the bar is for a page with no column (hidden, beside, a phone). */
+.pane > .bar { min-height: 40px; }
+#title { padding: 0 6px; }
+#steps { gap: 2px; }
+@media (min-width: 641px) {
+  body:not(.views-off, .beside) .pane > .bar { display: none; }
+}
+#notice:not(:empty) { padding: 6px 0; }
+
+/* ---------- beside the days ---------- */
+
+/* The month and what is next, under the views of the shell's column. */
+#near { display: flex; flex: none; flex-direction: column; gap: 20px; padding: 18px 0 0; }
+#near > section { padding: 0 2px 0 10px; }
+#near .lab { margin: 0 0 6px; }
+.mhead { gap: 0; margin-right: -4px; }
+#near .g8 .lab { margin-bottom: 0; }
+#near .card { gap: 4px; }
+/* Its hour is the point of it: it takes a second line before it is cut. */
+#near > .vadd { height: auto; min-height: 32px; padding-block: 6px; text-align: left; }
+#near > .vadd span { white-space: normal; }
+.mini { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 1px; margin: 0 -4px 0 -6px; font-size: 12px; line-height: 22px; text-align: center; font-variant-numeric: tabular-nums; }
+.mini b { color: var(--fg-tertiary); font-weight: 500; }
+.mini button { text-align: center; }
+.mini span { display: block; }
+.mini .out { color: var(--fg-tertiary); opacity: 0.65; }
+.mini .in-view { background: var(--tint-2); }
+.mini .in-view:first-of-type, .mini :not(.in-view) + .in-view, .mini .in-view:nth-child(7n + 1) { border-radius: 7px 0 0 7px; }
+.mini .in-view:nth-child(7n), .mini .in-view:not(:has(+ .in-view)) { border-radius: 0 7px 7px 0; }
+.mini :not(.in-view) + .in-view:not(:has(+ .in-view)) { border-radius: 7px; }
+.mini button:hover span { border-radius: 7px; background: var(--tint-2); }
+.mini .to span, .mini .to:hover span { border-radius: 7px; background: var(--primary); color: var(--on-primary); font-weight: 600; }
+
+/* ---------- the days ---------- */
+
+#grid { display: flex; flex: 1; min-width: 0; }
+.grid { position: relative; display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; }
+.heads, .allday, .hgrid { display: grid; grid-template-columns: var(--gut, 52px) var(--cols); }
+.heads { flex: none; align-items: center; height: 44px; }
+.heads button { display: flex; align-items: center; justify-content: center; gap: 6px; height: 100%; color: var(--fg-tertiary); font-size: 13px; }
+.heads button:hover { color: var(--fg-primary); }
+.heads b { min-width: 24px; border-radius: 7px; color: var(--fg-primary); font-weight: 600; line-height: 24px; text-align: center; font-variant-numeric: tabular-nums; }
+.heads .to b { background: var(--primary); color: var(--on-primary); }
+.heads svg.i { display: block; width: 12px; height: 12px; }
+.allday { flex: none; grid-auto-flow: row dense; gap: 2px 0; padding: 0 0 6px; }
+.allday .lab { grid-column: 1; padding-right: 4px; line-height: 22px; text-align: right; white-space: nowrap; }
+.hours { position: relative; flex: 1; min-height: 0; overflow: auto; scrollbar-width: none; }
+.hgrid { position: relative; background: repeating-linear-gradient(to bottom, var(--hair) 0 1px, transparent 1px 62px); }
+.hl { position: absolute; left: 0; width: 44px; background: var(--surface-0); color: var(--fg-tertiary); font-size: 12px; line-height: 12px; text-align: right; font-variant-numeric: tabular-nums; }
+.dcol { position: relative; border-left: 1px solid var(--hair); }
+/* A day that no read covers yet is not an empty day. */
+.dcol.unread { background: repeating-linear-gradient(135deg, var(--hair) 0 1px, transparent 1px 8px); }
+.free { position: absolute; z-index: 4; left: var(--gut, 52px); right: 0; bottom: 24px; display: flex; justify-content: center; padding: 0 12px; pointer-events: none; }
+.free .btn { margin-right: -6px; pointer-events: auto; }
+.free .pill { gap: 10px; min-height: 34px; padding: 4px 12px; background: var(--surface-popover); font-size: 13px; white-space: normal; box-shadow: var(--shadow-pop); }
+
+.ev, .bar-ev { --c: var(--accent); overflow: hidden; border-radius: 8px; background: color-mix(in oklab, var(--c) 15%, var(--surface-0)); color: color-mix(in oklab, var(--c) 45%, var(--fg-primary)); transition: background 0.12s ease-out; }
+/* Declined, or marked free: there, and in nobody's way. */
+:is(.ev, .bar-ev).soft { background: var(--surface-0); color: var(--fg-secondary); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c) 35%, transparent); }
+:is(.ev, .bar-ev).soft:hover { background: color-mix(in oklab, var(--c) 8%, var(--surface-0)); }
+:is(.ev b, .bar-ev):is(.no *, .no) { text-decoration: line-through; }
+/* What does not fit under the title goes to a second column, out of sight, never cut in half. */
+.ev { position: absolute; display: flex; flex-flow: column wrap; align-content: flex-start; gap: 0 24px; padding: 5px 8px; font-size: 13px; line-height: 17px; }
+.ev > :is(b, span) { display: -webkit-box; width: 100%; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lines); overflow-wrap: break-word; word-break: normal; }
+.ev b { font-weight: 500; }
+.ev span { opacity: 0.8; font-size: 12px; font-variant-numeric: tabular-nums; }
+.ev.sh { flex-flow: row nowrap; align-items: center; gap: 6px; padding-block: 0; white-space: nowrap; }
+.ev.sh > :is(b, span) { display: block; width: auto; text-overflow: ellipsis; }
+.ev.sh span { flex: none; }
+.ev.is-clash { padding-right: 20px; }
+.ev .cl { position: absolute; right: 5px; bottom: 5px; color: var(--warn); }
+.ev .cl svg.i { display: block; width: 12px; height: 12px; }
+.bar-ev { min-width: 0; margin: 0 3px 0 2px; padding: 0 8px; font-size: 13px; line-height: 22px; font-weight: 500; white-space: nowrap; text-overflow: ellipsis; }
+:is(.ev, .bar-ev):hover { background: color-mix(in oklab, var(--c) 22%, var(--surface-0)); }
+:is(.ev, .bar-ev)[aria-current="true"] { z-index: 3; background: color-mix(in oklab, var(--c) 34%, var(--surface-0)); color: var(--fg-primary); }
+.now { position: absolute; z-index: 2; left: 0; right: 0; height: 0; border-top: 1.5px solid var(--bad); pointer-events: none; }
+.now::before { content: ""; position: absolute; left: -4px; top: -4.5px; width: 8px; height: 8px; border-radius: 50%; background: var(--bad); }
+/* In a narrow column a start time would leave no room for the title. */
+@media (min-width: 641px) {
+  .dcol:not(:only-of-type) .ev.sh span { display: none; }
+}
+
+/* ---------- time zones (zones.js) ---------- */
+
+.zh { display: flex; align-self: stretch; align-items: center; }
+.zh i { width: 44px; overflow: hidden; max-height: 36px; color: var(--fg-tertiary); font-size: 11px; font-style: normal; line-height: 12px; text-align: right; overflow-wrap: anywhere; padding-right: 4px; }
+.zh i:last-child { width: 52px; padding-right: 8px; color: var(--fg-secondary); font-weight: 600; }
+.hl.zl { color: var(--fg-tertiary); opacity: 0.8; }
+.hl.zl.night { opacity: 0.45; }
+.hl.zl.work { color: var(--fg-secondary); }
+.zones ul { margin: 0; padding: 0; list-style: none; }
+.zones li { gap: 8px; }
+.zones .zt { min-width: 52px; padding: 2px 6px; border-radius: 6px; background: var(--tint-2); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: center; }
+.zones .zt.night { background: var(--tint); color: var(--fg-tertiary); }
+.zones .zt.work { background: color-mix(in oklab, var(--ok) 18%, transparent); }
+.zones .col { min-width: 0; font-size: 12px; line-height: 15px; }
+.zones .quiet { font-size: 12px; line-height: 16px; }
+.zones .zfit { margin: 0; }
+.zones form { margin: 0; }
+.zones input { width: 100%; min-width: 0; height: 28px; padding: 0 9px; border-radius: 8px; background: var(--tint-2); color: var(--fg-primary); font-size: 13px; }
+.ztip { position: fixed; z-index: 30; top: 0; left: 0; display: flex; flex-direction: column; gap: 3px; padding: 8px 10px; border-radius: 9px; background: var(--surface-popover); box-shadow: var(--shadow-pop); font-size: 12px; pointer-events: none; }
+.ztip .row { gap: 7px; }
+.ztip b { min-width: 46px; font-variant-numeric: tabular-nums; }
+.ztip .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--fg-tertiary); }
+.ztip .dot.work { background: var(--ok); }
+.ztip .dot.awake { background: var(--warn); }
+
+/* ---------- the details ---------- */
+
+#panel .kv { grid-template-columns: 20px minmax(0, 1fr); }
+#panel .lead { margin-top: 6px; }
+#panel .btn.ico { margin: -3px -6px 0 0; }
+#panel .mail { display: block; }
+#panel .clash { margin: 0; padding: 8px 10px; }
+.words { white-space: pre-wrap; }
+.when { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 10px; }
+
+@media (max-width: 640px) {
+  #near { display: none; }
+  /* A phone shows one day under its week: Week and Day are the same there. */
+  body.k-barred .views { display: none; }
+  .bar { flex-wrap: nowrap; gap: 2px; }
+  #title { font-size: 16px; padding: 0 2px 0 6px; }
+  .strip { display: grid; grid-template-columns: repeat(7, 1fr); padding: 2px 8px 10px; color: var(--fg-tertiary); font-size: 12px; }
+  .strip button { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .strip b { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; color: var(--fg-primary); font-size: 16px; font-weight: 600; }
+  .strip .to b { color: var(--accent-fg); }
+  .strip [aria-pressed="true"] b { background: var(--primary); color: var(--on-primary); }
+  .strip i { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+  .strip i.no { background: none; }
+  .heads { display: none; }
+  .hours { padding-bottom: 16px; }
+  .ev { border-radius: 12px; padding: 7px 12px; font-size: 15px; line-height: 20px; }
+  .ev span { font-size: 13px; }
+  .bar-ev { border-radius: 10px; font-size: 14px; line-height: 30px; }
+  .allday .lab { line-height: 30px; }
+  .free { bottom: 40px; }
+  .when { grid-template-columns: 1fr 1fr; }
+  .when .ask:first-child { grid-column: 1 / 3; }
+}

@@ -1,0 +1,324 @@
+id = "crm"
+name = "CRM"
+icon = "contact"
+description = "Contacts, companies and deals in four stages, with follow ups drafted for you."
+app_page = true
+migrations = ["migrations/001_crm.sql", "migrations/002_lead_assistant.sql", "migrations/003_relationship.sql", "migrations/004_people.sql", "migrations/005_search_numbers_and_waits.sql", "migrations/006_failed_mail_let_go.sql"]
+
+[page]
+entry = "ui/index.html"
+
+# Changed in the app's Settings; the page and the stale job read them with settings.get.
+[[settings]]
+key = "stale_days"
+label = "Days without a reply before a follow up"
+type = "number"
+default = 14
+min = 1
+max = 365
+whole = true
+
+[[settings]]
+key = "follow_ups_per_day"
+label = "Follow ups drafted a day at most (0 turns them off)"
+type = "number"
+default = 5
+min = 0
+max = 50
+whole = true
+
+# The app's agents, off until you turn them on here.
+[[settings]]
+key = "draft_follow_ups"
+label = "Draft follow ups each morning"
+type = "boolean"
+default = false
+
+[[settings]]
+key = "lead_assist"
+label = "Suggest next steps for new leads"
+type = "boolean"
+default = false
+
+[[jobs]]
+id = "add-note"
+file = "jobs/add_note.js"
+trigger = "action"
+
+[[jobs]]
+id = "stale"
+file = "jobs/stale.js"
+trigger = { daily = "08:30" }
+
+# "Draft a follow up" on one deal: the same hand off, for the deal in the params.
+[[jobs]]
+id = "follow-up"
+file = "jobs/stale.js"
+trigger = "button"
+
+[[jobs]]
+id = "queue"
+file = "jobs/queue.js"
+trigger = { on_change = "draft" }
+
+# The number beside the app: the deals that wait for you, by one clock (the view deal_wait),
+# every hour and after each change it can come from.
+[[jobs]]
+id = "count-what-waits"
+file = "jobs/waits.js"
+trigger = { every = 60 }
+
+[[jobs]]
+id = "count-what-waits-after-a-deal"
+file = "jobs/waits.js"
+trigger = { on_change = "deal" }
+
+[[jobs]]
+id = "count-what-waits-after-a-follow-up"
+file = "jobs/waits.js"
+trigger = { on_change = "draft" }
+
+[[jobs]]
+id = "count-what-waits-after-the-settings"
+file = "jobs/waits.js"
+trigger = { on_change = "settings" }
+
+[[jobs]]
+id = "assist"
+file = "jobs/assist.js"
+trigger = { on_change = "deal" }
+
+# Agents: the tools add_contact, add_company and add_deal, and the actions on a lead or a
+# deal. An email an agent drafts waits as a draft for your Send like a follow up.
+[[jobs]]
+id = "add-contact"
+file = "jobs/add_contact.js"
+trigger = "tool"
+
+[[jobs]]
+id = "add-company"
+file = "jobs/add_company.js"
+trigger = "tool"
+
+[[jobs]]
+id = "add-deal"
+file = "jobs/add_deal.js"
+trigger = "tool"
+
+# The share action "add" on deals: another app (the Inbox's Convert to) adds a deal.
+[[jobs]]
+id = "add-deal-action"
+file = "jobs/add_deal.js"
+trigger = "action"
+
+[[jobs]]
+id = "update-contact"
+file = "jobs/update_contact.js"
+trigger = "action"
+
+[[jobs]]
+id = "draft-email"
+file = "jobs/draft_email.js"
+trigger = "action"
+
+[[jobs]]
+id = "update-deal"
+file = "jobs/update_deal.js"
+trigger = "action"
+
+[[shares]]
+name = "leads"
+label = "Leads"
+fields = [
+  { name = "id", type = "number" },
+  { name = "name", type = "text" },
+  { name = "email", type = "email" },
+  { name = "company", type = "text" },
+  { name = "stage", type = "text" },
+  { name = "last_reply", type = "date" },
+  { name = "title", type = "text" },
+  { name = "deal", type = "text" },
+  { name = "value", type = "number" },
+  { name = "currency", type = "text" },
+  { name = "emails", type = "text", label = "All emails" },
+  { name = "phones", type = "text", label = "All phones" },
+]
+key = "id"
+title = "name"
+read = """
+SELECT c.id AS id, c.name AS name, c.email AS email, co.name AS company,
+  (SELECT d.stage FROM deal d
+     WHERE d.contact_id = c.id AND d.stage IN ('lead', 'qualified', 'proposal')
+     ORDER BY d.created_at DESC, d.id DESC LIMIT 1) AS stage,
+  substr(c.last_reply_at, 1, 10) AS last_reply, c.title AS title,
+  (SELECT d.title FROM deal d
+     WHERE d.contact_id = c.id AND d.stage IN ('lead', 'qualified', 'proposal')
+     ORDER BY d.created_at DESC, d.id DESC LIMIT 1) AS deal,
+  (SELECT d.value FROM deal d
+     WHERE d.contact_id = c.id AND d.stage IN ('lead', 'qualified', 'proposal')
+     ORDER BY d.created_at DESC, d.id DESC LIMIT 1) AS value,
+  coalesce((SELECT value FROM crm_setting WHERE key = 'currency'), '') AS currency,
+  (SELECT group_concat(a.value, ', ') FROM contact_address a
+     WHERE a.contact_id = c.id AND a.kind = 'email') AS emails,
+  (SELECT group_concat(a.value, ', ') FROM contact_address a
+     WHERE a.contact_id = c.id AND a.kind = 'phone') AS phones
+FROM contact c LEFT JOIN company co ON co.id = c.company_id
+ORDER BY c.folded, c.id
+"""
+search = ["name", "company", "emails", "phones"]
+link = "/contacts/{key}"
+agents = true
+
+[[shares.actions]]
+name = "add_note"
+label = "Add note"
+job = "add-note"
+agents = true
+
+[shares.actions.params]
+type = "object"
+required = ["text"]
+
+[shares.actions.params.properties.text]
+type = "string"
+description = "The note's text."
+
+[shares.actions.params.properties.source]
+type = "string"
+enum = ["note", "mail", "call", "chat", "meeting"]
+description = "Where it came from: note, mail, call, chat or meeting. A mail moves the contact's last reply forward."
+
+[shares.actions.params.properties.at]
+type = "string"
+format = "date-time"
+description = "When it happened, an ISO date time. Now when left out."
+
+[shares.actions.params.properties.record]
+type = "string"
+description = "The record it came from (record:<app>/<share>/<key>, such as a mail thread): the contact's page opens it, and the contact and that record reference each other."
+
+[[shares.actions]]
+name = "update"
+label = "Update"
+job = "update-contact"
+agents = true
+params = { type = "object", properties = { name = { type = "string" }, email = { type = "string" }, phone = { type = "string" }, title = { type = "string", description = "Their job title." }, company = { type = "string", description = "Their company's name, found or added; empty to clear it." } } }
+
+[[shares.actions]]
+name = "draft_email"
+label = "Draft an email"
+job = "draft-email"
+agents = true
+params = { type = "object", properties = { subject = { type = "string" }, body = { type = "string", description = "The email's text, signed off without a name." } }, required = ["subject", "body"] }
+
+[[shares]]
+name = "deals"
+label = "Deals"
+fields = [
+  { name = "id", type = "number" },
+  { name = "title", type = "text" },
+  { name = "stage", type = "text" },
+  { name = "value", type = "number" },
+  { name = "currency", type = "text" },
+  { name = "contact", type = "text" },
+  { name = "company", type = "text" },
+  { name = "last_reply", type = "date" },
+  { name = "waits", type = "boolean", label = "Waits for you" },
+  # Where its one clock starts (the view deal_wait): the last reply, the last mail that left
+  # from here or the day it was added.
+  { name = "waits_since", type = "datetime", label = "Waits since" },
+]
+key = "id"
+title = "title"
+read = """
+SELECT d.id AS id, d.title AS title, d.stage AS stage, d.value AS value,
+  coalesce((SELECT value FROM crm_setting WHERE key = 'currency'), '') AS currency, c.name AS contact,
+  co.name AS company, substr(d.last_reply_at, 1, 10) AS last_reply, w.waits AS waits,
+  CASE WHEN w.waits THEN strftime('%Y-%m-%dT%H:%M:%SZ', max(coalesce(datetime(d.last_reply_at), ''),
+    coalesce(datetime(w.left_at), ''), coalesce(datetime(d.created_at), ''))) END AS waits_since
+FROM deal d JOIN deal_wait w ON w.id = d.id LEFT JOIN contact c ON c.id = d.contact_id
+  LEFT JOIN company co ON co.id = d.company_id
+ORDER BY d.updated_at DESC, d.id DESC
+"""
+search = ["title", "contact", "company"]
+link = "/deals/{key}"
+agents = true
+
+[[shares.actions]]
+name = "update"
+label = "Update"
+job = "update-deal"
+agents = true
+params = { type = "object", properties = { stage = { type = "string", enum = ["lead", "qualified", "proposal", "won"] }, value = { type = "number", minimum = 0 }, title = { type = "string" } } }
+
+[[shares.actions]]
+name = "add"
+label = "Add a deal"
+job = "add-deal-action"
+params = { type = "object", properties = { title = { type = "string" }, value = { type = "number", minimum = 0 }, contact_email = { type = "string", description = "The email of a contact the CRM has; a deal without one is added without a contact." }, record = { type = "string", description = "The record it came from (record:<app>/<share>/<key>): the deal and that record then reference each other." } }, required = ["title"] }
+
+[[shares]]
+name = "companies"
+label = "Companies"
+fields = [
+  { name = "id", type = "number" },
+  { name = "name", type = "text" },
+  { name = "website", type = "url" },
+  { name = "people", type = "number" },
+]
+key = "id"
+title = "name"
+read = """
+SELECT co.id AS id, co.name AS name, co.website AS website,
+  (SELECT count(*) FROM contact c WHERE c.company_id = co.id) AS people
+FROM company co
+ORDER BY co.folded, co.id
+"""
+search = ["name", "website"]
+link = "/companies/{key}"
+agents = true
+
+[[tools]]
+name = "add_contact"
+description = "Add a contact to the CRM app, at a company found by its name or added for it. A contact whose email the CRM already has is updated instead. Answers the contact's id, its record in the CRM's Leads (for find_records, get_record and the actions Add note, Update and Draft an email)."
+job = "add-contact"
+params = { type = "object", properties = { name = { type = "string" }, email = { type = "string" }, phone = { type = "string" }, title = { type = "string", description = "Their job title." }, company = { type = "string", description = "Their company's name." } }, required = ["name"] }
+
+[[tools]]
+name = "add_company"
+description = "Add a company to the CRM app, or add a website and notes to the one of that name."
+job = "add-company"
+params = { type = "object", properties = { name = { type = "string" }, website = { type = "string" }, notes = { type = "string" } }, required = ["name"] }
+
+[[tools]]
+name = "add_deal"
+description = "Add a deal (a lead or an opportunity) to the CRM app, with a contact it has, named by id or by email. Stages: lead, qualified, proposal, won. Change it later with the action Update of the CRM's Deals."
+job = "add-deal"
+params = { type = "object", properties = { title = { type = "string" }, contact_id = { type = "integer" }, contact_email = { type = "string" }, company = { type = "string", description = "The company's name, when not the contact's." }, stage = { type = "string", enum = ["lead", "qualified", "proposal", "won"] }, value = { type = "number", minimum = 0 } }, required = ["title"] }
+
+# One person across apps: a contact's page shows their mail, WhatsApp chats and
+# meetings, and "People you talk to" suggests who is not a contact yet. Read only, on the
+# board; an app the board does not have is skipped.
+[[uses]]
+share = "inbox.threads"
+read = true
+
+[[uses]]
+share = "messaging.chats"
+read = true
+
+[[uses]]
+share = "calendar.events"
+read = true
+
+[reach]
+rights = ["chats.start"]
+
+# The lead assistant's calls of the board's model; the board's own daily limit is what caps them.
+[reach.ai]
+daily = 1000
+
+[[reach.tools]]
+role = "mail"
+tool = "send_message"
+mode = "ask"

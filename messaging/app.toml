@@ -1,0 +1,162 @@
+id = "messaging"
+name = "Messaging"
+icon = "message-square"
+description = "Your WhatsApp chats, the ones waiting for your reply first, with the CRM's contact, their mail and their meetings beside each chat."
+app_page = true
+migrations = ["migrations/001_messaging.sql", "migrations/002_messages.sql"]
+
+[page]
+entry = "ui/index.html"
+
+# Changed in the app's Settings; the jobs and the page read them with settings.get.
+[[settings]]
+key = "sync_minutes"
+label = "Minutes between reads (0: only when you press Read)"
+type = "number"
+default = 5
+min = 0
+max = 1440
+whole = true
+
+[[settings]]
+key = "include_groups"
+label = "Show group chats"
+type = "boolean"
+default = true
+
+[[settings]]
+key = "notify"
+label = "Notify me when a new chat waits for my reply"
+type = "boolean"
+default = true
+
+# The app's agent, each part off until you turn it on here: one call of the board's model a
+# chat, five chats a run.
+[[settings]]
+key = "summaries"
+label = "Summarize chats waiting for my reply"
+type = "boolean"
+default = false
+
+[[settings]]
+key = "meetings"
+label = "Find the meetings a chat proposes"
+type = "boolean"
+default = false
+
+# The sync job runs every 5 minutes and reads only when sync_minutes have passed.
+[[jobs]]
+id = "sync"
+file = "jobs/sync.js"
+trigger = { every = 5 }
+
+[[jobs]]
+id = "refresh"
+file = "jobs/sync.js"
+trigger = "button"
+
+# The messages of one chat, as it opens and as one goes back in it.
+[[jobs]]
+id = "fetch-chat"
+file = "jobs/sync.js"
+trigger = "button"
+
+[[jobs]]
+id = "assist"
+file = "jobs/assist.js"
+trigger = { every = 15 }
+
+[[jobs]]
+id = "assist-now"
+file = "jobs/assist.js"
+trigger = "button"
+
+[[shares]]
+name = "chats"
+label = "Chats"
+fields = [
+  { name = "jid", type = "text", label = "Chat" },
+  { name = "name", type = "text" },
+  { name = "phone", type = "text" },
+  { name = "last_at", type = "datetime", label = "Last message" },
+  { name = "preview", type = "text", label = "Last words" },
+  { name = "needs_reply", type = "boolean", label = "Waits for a reply" },
+  { name = "waits", type = "boolean", label = "Waits for you" },
+  # When they last wrote.
+  { name = "waits_since", type = "datetime", label = "Waits since" },
+  { name = "is_group", type = "boolean", label = "Group chat" },
+  { name = "summary", type = "text" },
+  { name = "contact", type = "text", label = "CRM contact" },
+]
+key = "jid"
+title = "name"
+read = """
+SELECT c.jid AS jid, c.name AS name, c.phone AS phone, c.last_message_at AS last_at,
+  COALESCE(NULLIF(c.last_message_preview, '[' || c.last_kind || ']'),
+    CASE (SELECT value FROM sync_meta WHERE key = 'language') WHEN 'fr' THEN
+      CASE c.last_kind WHEN 'audio' THEN 'Message vocal' WHEN 'image' THEN 'Photo' WHEN 'video' THEN 'Vidéo'
+        WHEN 'document' THEN 'Fichier' WHEN 'sticker' THEN 'Autocollant' END
+    ELSE CASE c.last_kind WHEN 'audio' THEN 'Voice message' WHEN 'image' THEN 'Picture' WHEN 'video' THEN 'Video'
+        WHEN 'document' THEN 'File' WHEN 'sticker' THEN 'Sticker' END
+    END) AS preview,
+  c.jid IN (SELECT jid FROM waiting) AS needs_reply, c.jid IN (SELECT jid FROM waiting) AS waits,
+  (SELECT w.last_message_at FROM waiting w WHERE w.jid = c.jid) AS waits_since,
+  c.summary AS summary, c.is_group = 1 AS is_group, l.crm_key AS contact
+FROM chat c LEFT JOIN chat_crm_link l ON l.chat_jid = c.jid ORDER BY c.last_message_at DESC
+"""
+search = ["name", "phone", "preview"]
+link = "/chats/{key}"
+agents = true
+
+[[uses]]
+share = "crm.leads"
+read = true
+actions = ["add_note"]
+
+# Convert to: a chat becomes a deal in the CRM or an issue offered in Issues, each linked
+# back to it, or a ticket (tickets.create) that mentions it.
+[[uses]]
+share = "crm.deals"
+read = true
+actions = ["add"]
+
+[[uses]]
+share = "issues.issues"
+actions = ["propose"]
+
+[[uses]]
+share = "inbox.threads"
+read = true
+
+[[uses]]
+share = "calendar.events"
+read = true
+
+[reach]
+rights = ["tickets.create", "chats.start", "notify"]
+
+# The agent's calls of the board's model; the board's own daily limit is what caps them.
+[reach.ai]
+daily = 200
+
+# The WhatsApp connection of Connections. Reading a chat never marks it read on WhatsApp;
+# a message goes only when you press Send.
+[[reach.tools]]
+server = "whatsapp"
+tool = "list_chats"
+mode = "write"
+
+[[reach.tools]]
+server = "whatsapp"
+tool = "list_messages"
+mode = "write"
+
+[[reach.tools]]
+server = "whatsapp"
+tool = "send_message"
+mode = "ask"
+
+[[reach.tools]]
+role = "calendar"
+tool = "create_event"
+mode = "ask"

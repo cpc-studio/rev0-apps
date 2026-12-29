@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inbox</title>
+  <link rel="stylesheet" href="rev0:kit.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="split">
+    <main class="main k-holds">
+      <div id="tools-list" class="k-tools">
+        <label class="field"><input id="search" type="search" placeholder="Search mail" aria-label="Search mail"></label>
+        <span id="read-at" class="quiet"></span>
+        <button id="refresh" type="button" class="btn ghost ico"></button>
+      </div>
+      <div id="notice"></div>
+      <div id="view"></div>
+    </main>
+    <aside id="person" class="side stay" aria-label="Sender" hidden></aside>
+  </div>
+  <script src="rev0:kit.js"></script>
+  <script src="lang.js"></script>
+  <script src="store.js"></script>
+  <script src="mail.js"></script>
+  <script src="send.js"></script>
+  <script src="app.js"></script>
+  <script src="person.js"></script>
+  <script src="thread.js"></script>
+  <script src="reply.js"></script>
+  <script src="write.js"></script>
+  <script>Inbox.start()</script>
+</body>
+</html>

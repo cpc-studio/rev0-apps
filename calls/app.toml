@@ -1,0 +1,84 @@
+id = "calls"
+name = "Calls"
+icon = "video"
+description = "A room for each call, on Jitsi or a call service of yours, with notes filed in the CRM and next steps offered to Issues."
+app_page = true
+migrations = ["migrations/001_calls.sql", "migrations/002_lines.sql"]
+
+[page]
+entry = "ui/index.html"
+
+# Changed in the app's Settings; the page and the open-room job read them with settings.get.
+[[settings]]
+key = "call_service"
+label = "Call service (an https address)"
+type = "text"
+default = "https://meet.jit.si"
+
+[[settings]]
+key = "room_prefix"
+label = "Start of each room's name on the call service"
+type = "text"
+default = "rev0"
+
+[[jobs]]
+id = "open-room"
+file = "jobs/open_room.js"
+trigger = "action"
+
+# Agents: the tool open_room runs the same file, and the action "log_notes" adds to a
+# room's notes and next steps.
+[[jobs]]
+id = "open-room-tool"
+file = "jobs/open_room.js"
+trigger = "tool"
+
+[[jobs]]
+id = "log-notes"
+file = "jobs/log_notes.js"
+trigger = "action"
+
+[[shares]]
+name = "rooms"
+label = "Rooms"
+fields = [
+  { name = "id", type = "text" },
+  { name = "title", type = "text" },
+  { name = "with_name", type = "text" },
+  { name = "starts_at", type = "datetime" },
+]
+key = "id"
+title = "title"
+read = "SELECT id, title, with_name, starts_at FROM room WHERE deleted_at IS NULL ORDER BY COALESCE(starts_at, created_at) DESC"
+search = ["title", "with_name"]
+link = "/rooms/{key}"
+agents = true
+
+[[shares.actions]]
+name = "open"
+label = "Open a room"
+job = "open-room"
+params = { type = "object", properties = { room = { type = "string" }, title = { type = "string" }, with_name = { type = "string" }, with_email = { type = "string" }, lead_key = { type = "string" }, starts_at = { type = "string" } }, required = ["room", "title"] }
+
+[[shares.actions]]
+name = "log_notes"
+label = "Log notes"
+job = "log-notes"
+agents = true
+params = { type = "object", properties = { notes = { type = "string", description = "Notes of the call, added after the room's notes." }, next_steps = { type = "array", items = { type = "string" }, description = "Next steps, each one line; the app offers them to Issues." } } }
+
+[[tools]]
+name = "open_room"
+description = "Make a call room in the Calls app (it keeps a room that already has this id as it is) and answer its link inside the app. The human joins it from there; no one is invited."
+job = "open-room-tool"
+params = { type = "object", properties = { room = { type = "string", description = "The room's id: lowercase letters, digits and hyphens, such as weekly-sync-12." }, title = { type = "string", description = "What the call is about." }, with_name = { type = "string", description = "Who the call is with." }, with_email = { type = "string", description = "Their email." }, lead_key = { type = "string", description = "Their CRM lead's key, from find_records, so notes can be filed on them." }, starts_at = { type = "string", description = "When it starts, an ISO date time." } }, required = ["room", "title"] }
+
+[[uses]]
+share = "crm.leads"
+read = true
+actions = ["add_note"]
+
+[[uses]]
+share = "issues.issues"
+read = false
+actions = ["propose"]

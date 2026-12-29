@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home</title>
+  <link rel="stylesheet" href="rev0:kit.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="split">
+    <main class="main k-holds">
+      <div class="k-tools">
+        <label class="field"><input id="search" type="search" placeholder="Search what waits on you" aria-label="Search what waits on you"></label>
+        <span id="read-at" class="quiet"></span>
+        <button id="refresh" type="button" class="btn ghost ico"></button>
+      </div>
+      <div id="view"></div>
+    </main>
+    <aside id="detail" class="side stay" aria-label="The item" hidden></aside>
+  </div>
+  <script src="rev0:kit.js"></script>
+  <script src="lang.js"></script>
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+  <script src="detail.js"></script>
+  <script>Home.start()</script>
+</body>
+</html>

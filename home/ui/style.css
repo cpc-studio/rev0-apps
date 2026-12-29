@@ -1,0 +1,12 @@
+/* Home's own shapes, over the app kit (rev0:kit.css): the rows and the item are the kit's. */
+
+/* Beside the list the item needs room: on a narrow page it comes over the list (H.sheet). */
+@media (max-width: 900px) {
+  #detail.stay { display: none; }
+}
+/* On a phone what the list does not hold has a line of its own, under the list's tools. */
+@media (max-width: 640px) {
+  #view > .k-line:first-child { margin-top: 44px; }
+}
+/* Under a list that goes on: how much of it is shown, and the next part. */
+.foot { display: flex; align-items: center; justify-content: center; gap: 4px 10px; padding: 14px 20px 6px; }

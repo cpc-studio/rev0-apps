@@ -1,0 +1,78 @@
+id = "home"
+name = "Home"
+icon = "house"
+description = "One list of what waits on you across your apps: unread mail, invites, follow ups, issues, WhatsApp chats and tickets waiting on you."
+app_page = true
+migrations = ["migrations/001_home.sql", "migrations/002_chats.sql", "migrations/003_seen.sql", "migrations/004_since.sql"]
+
+[page]
+entry = "ui/index.html"
+
+# Changed in the app's Settings; the page and the gather job read them with settings.get.
+[[settings]]
+key = "remind_hour"
+label = "Hour a reminded item comes back the next day (0 to 23)"
+type = "number"
+default = 9
+min = 0
+max = 23
+whole = true
+
+[[settings]]
+key = "follow_up_days"
+label = "Days without a reply before a deal needs a follow up"
+type = "number"
+default = 14
+min = 1
+max = 365
+whole = true
+
+# A chat waiting longer than this goes under Later, so a backlog of old chats leaves Today
+# to what came in since the last weekend.
+[[settings]]
+key = "chat_today_days"
+label = "Days a WhatsApp chat waiting for your reply stays in Today"
+type = "number"
+default = 3
+min = 1
+max = 365
+whole = true
+
+# Reads what waits on you from the apps it uses, through their shares, into its own list. An app
+# the board does not have, or that was never set up, is named; its items show once it is there.
+[[jobs]]
+id = "gather"
+file = "jobs/gather.js"
+trigger = { every = 10 }
+
+[[jobs]]
+id = "refresh"
+file = "jobs/gather.js"
+trigger = "button"
+
+[[uses]]
+share = "inbox.threads"
+read = true
+
+[[uses]]
+share = "calendar.events"
+read = true
+
+# Convert to: an item becomes a deal in the CRM or an issue offered in Issues, each linked
+# back to it, or a ticket (tickets.create) that mentions it.
+[[uses]]
+share = "crm.deals"
+read = true
+actions = ["add"]
+
+[[uses]]
+share = "issues.issues"
+read = true
+actions = ["propose"]
+
+[[uses]]
+share = "messaging.chats"
+read = true
+
+[reach]
+rights = ["tickets.read", "tickets.create"]

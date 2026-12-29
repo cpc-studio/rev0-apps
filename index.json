@@ -1,0 +1,364 @@
+{
+  "format": 1,
+  "serial": 1,
+  "apps": [
+    {
+      "id": "crm",
+      "name": "CRM",
+      "icon": "contact",
+      "description": "Contacts, companies and deals in four stages, with follow ups drafted for you.",
+      "files": {
+        "app.toml": "2837e25296455572ef112919456ee3a949070b68cc96c1ace0e0db5f9cc5b8da",
+        "jobs/add_company.js": "4cae9040d20e81fa597083c32425e79f4106d8f2d59d95ab4d238f867187b89d",
+        "jobs/add_contact.js": "e8704a8086f8cbb3a44512e2c79bedb51e37fa1fe5a48181146bb5fba3ffecc5",
+        "jobs/add_deal.js": "cbffda77641969b1e6fa194e3b8f4dda3a60a8de873fcb13ef2ac7e6d5524c9c",
+        "jobs/add_note.js": "de1f730afce1348256f2c5b605dcc649b69ca5eb68ef15e05a9bc3810192c017",
+        "jobs/assist.js": "58848b3fd7f7c3cbedac1db688eb0362fcc4e943ec7e6cc28f1b9e3b2b8441b0",
+        "jobs/draft_email.js": "b3f2f0859f730bba922d58a5dca7441ba9bf066ece014a1d260c1948bcc56e82",
+        "jobs/queue.js": "9bad895d0ca4f966633abee4b471bfec46a7ac57c6fa43679465dfe7c9289680",
+        "jobs/stale.js": "a5dea42eee3c95e5fbde7908f7d349582861211dbd1d5f3aecfda1372ff3a68b",
+        "jobs/update_contact.js": "5289d627af78be29738763120f173e35888b5fd2e9a2049feb95604c6f15ec28",
+        "jobs/update_deal.js": "b5e2fd5e881b3c30350f9969a4e41be4bdc7b73b1f9a9e4f0d8aaa2fc7580334",
+        "jobs/waits.js": "9cc8fec82f1322e620e757c255065c2ec669945b3c3a40b7656388763e514115",
+        "migrations/001_crm.sql": "46c1839d04e2974e4cec78e2b4610cbfbbd9f600924262b298137bc324f30a08",
+        "migrations/002_lead_assistant.sql": "306c75a44060930e8f36c13946a950e9ad8958c6b1110580c0162d47fb0a99f3",
+        "migrations/003_relationship.sql": "33121e823da11cc87d79042bf567b652f1076b65d100ed9d8de5b2d8239bd46e",
+        "migrations/004_people.sql": "570d0d17a111cd08599978db6223658a80ecb7c8efcf29fbb7a68d58bfbfd2e8",
+        "migrations/005_search_numbers_and_waits.sql": "28b231bcc672bd47cc6defc967037f5bef913e770b00a24b54ed3f5d623d3cb9",
+        "migrations/006_failed_mail_let_go.sql": "0f6ccc7a11b0e75d8cc418a7781da45814ebd130da5a407b930e214aa19fe214",
+        "ui/app.js": "6b967f2859155cbe9bfb1d90e64e5a4a58626ecaa21c407278ae7b6f3a1528b5",
+        "ui/companies.js": "dd3c65cb02fbdec297e8548ee4ae8c395ec61406f1d5621896471f36baa27667",
+        "ui/contacts.js": "a255927ab1c5cab9b3a7c6acde9ee9a983ff7671562c8a743bf5b293e5b3dbe8",
+        "ui/deals.js": "aa6fe09c3a046f04d118a6277297d4a9601cc4e3b905e004b25a09df0e871dc7",
+        "ui/followups.js": "82a0b03e74a6fb23a7b3b4c88580134a87e86ce6c340e953a5b357355c061a4f",
+        "ui/form.js": "1a6ddb6e44d195562bedbebc789449321b366b44fca48854b59f138f64227018",
+        "ui/index.html": "d314d9dcbcb5a547b72c4997534d3291898a58e5526b8eb86df7fc839e8b473a",
+        "ui/lang.js": "2636f5d5d57431cb6d5b49e7528bd4f6da106076d8544323c9dc99cb0ab8c2c0",
+        "ui/list.js": "fdc7bf59f10fd5cff291a6a045f6a79bee6176e618b6ece004f10f6fffaa618c",
+        "ui/money.js": "a91c9b1ab6d44de547c441ef54dc43339d5a260a7d9ed16c7b8dbbd4f80a0e6a",
+        "ui/people.js": "18742726b0b425ea74feb99c8f9580d06062c447670a36e3c0dccf61eec9693c",
+        "ui/pick.js": "15b57cc7d42efc1b75c5b6f9e9c0e32fcbe1dc8f8bd561e2de83a303d4d87752",
+        "ui/record.js": "fd3a6e9223ca86454e09422756864d40a1838f074ad9bc9cc5159c96c93191a3",
+        "ui/relationship.js": "05edb0221e80636b0af84e7b75bf7ede148641665eff692dd25e01659ed7feb5",
+        "ui/settings.js": "205b00d3fd61a2125713b67305b88a3a0610ac96ee5b7637268453552aac4bd9",
+        "ui/store.js": "1fe6ee93615559488ad74e6d0eafff45a8602fc4642e403e961fd913a77fadc9",
+        "ui/style.css": "6fc4484e9ffcdf00d74b58f10724ad82fda176a050badfaf66d965d4f6f221c1",
+        "ui/suggest.js": "fab5504c2bfcafdd5a959d35b9bac3c59a075078a1cce545f8088ef0f623de52"
+      },
+      "reach": [
+        "Use \"Send message\" of the mail connection, and act with it after you press Send",
+        "Use your AI, up to 100 times a day",
+        "Read Mail in Inbox",
+        "Read Chats in Messaging",
+        "Read Events in Calendar",
+        "Let agents read Leads in CRM",
+        "Let agents run \"Add note\" on Leads in CRM",
+        "Let agents run \"Update\" on Leads in CRM",
+        "Let agents run \"Draft an email\" on Leads in CRM",
+        "Let agents read Deals in CRM",
+        "Let agents run \"Update\" on Deals in CRM",
+        "Let agents read Companies in CRM",
+        "Start chats with agents",
+        "Let agents use \"Add contact\"",
+        "Let agents use \"Add company\"",
+        "Let agents use \"Add deal\""
+      ],
+      "reads": [
+        "Its own contacts, companies, deals and notes",
+        "Where the board mentions a contact, a company or a deal (tickets, chats, pages, other apps' records), for its timeline",
+        "The mail in Inbox, the chats in Messaging and the events in Calendar, for a contact's timeline and to suggest the people you talk to; nothing is added without your press",
+        "When you turn it on, each morning the deals with no reply in 14 days, for a follow up drafted to send from the app",
+        "When you turn it on, each new lead and its notes, for a next step from the board's model"
+      ],
+      "work": [
+        "sell",
+        "support",
+        "company"
+      ],
+      "source": null
+    },
+    {
+      "id": "inbox",
+      "name": "Inbox",
+      "icon": "inbox",
+      "description": "Your mail, read every 15 minutes, with replies you send from the app and the CRM's contact beside each message.",
+      "files": {
+        "app.toml": "580670f3add8604ed6c34bd9712cd18992b37094b299e273546d3e6ccd93b4ae",
+        "jobs/assist.js": "77b379abf2ab4af32ec03554e4eeef8acf42a5f5a2e49df594e59d5195c179fa",
+        "jobs/contacts.js": "b5efeb28e986e6d34f1b2b0da5a429f0389e6642b8df72dd04af35a2bfb43bfe",
+        "jobs/draft.js": "a30d6866e2da14172f948c47b18db00f58b7f1d7085c514d712d68f70b5dee6b",
+        "jobs/mail_tool.js": "64dfdbba4cf7e19108d5c47039c884868167ce84ee9a8d47ad82f7a3eb4888fe",
+        "jobs/sync.js": "0e62ce22ab37e0956edbc8cae0fab66aec45e873817d4768d06d79a739fdd4fe",
+        "migrations/001_inbox.sql": "451700e7af2de80c23e93f475cd15278db523a126b3872b69e4a7bcbfb4c4770",
+        "migrations/002_assistant.sql": "1525a1b1f13e78014b1334ff6d596101ffe8bd1b9494fcd897f3ae22600647e6",
+        "migrations/003_accounts.sql": "1eb123b0be2e1f9576a5dd38b9caede824648c1e075e54a75e2a6351a45e7001",
+        "migrations/004_views.sql": "05bf590dae2f0768f6dc29f6626cbcb92f4270b71b51018c5cf6f35b3892ac97",
+        "migrations/005_whole_mail.sql": "d8b90c9aed07c542a20fc6fd7967fa86e321ce1740a1216c4e8c185f5580c2f3",
+        "migrations/006_newest_mail.sql": "cf31888ebbb8544e0f5c64229ad0cc052669ed0d1fb3f7f7c895af3a54ca10ae",
+        "migrations/007_plain_previews.sql": "1fa7d8c28fd8e4da56a5827d66c18a502ea35861d78b0fcb541c2b3eb686488b",
+        "ui/app.js": "78cf7b62dee450f0b74ca6c383b36f5f662acfafb740924572c934d3faeec93d",
+        "ui/index.html": "66f50dd90e1a0aa508df2129d0625ef4b195f87775265c7396fa29d28b6b2239",
+        "ui/lang.js": "9afe4e6ea49bb0a5c3e32b5b0c94441dcb77849ae0bb733cd81da881e8571bed",
+        "ui/mail.js": "62fb1efc417a7646784bdf0f905988677551a6c5757320ec9785a3b1eac5e33e",
+        "ui/person.js": "c7e173ba5445451a6aaff561ecd28eac88220da6633816f26ad3ca00fe97ac34",
+        "ui/reply.js": "2bae46c2a8f3d6a96773a8b96539f2dbd2fce64caa7a3befc0b5112db356e896",
+        "ui/send.js": "315f7fabc1f09f143750635df50209e5907e8b4855c540297ad28787c57209a4",
+        "ui/store.js": "86c1ad85c5bf955069d0c773bfbdf545717ceecd0ba635fca8ba36c771ecb010",
+        "ui/style.css": "e5afe91dc3730befa8e5b2f7f4643d2c81a6c35eb4dafa0b43cb0c424785b442",
+        "ui/thread.js": "c5bd7b602877135de6666686a5c200c0497ed32f6af8fa2085fca62fb1052a39",
+        "ui/write.js": "1f8cf6c3aaa037eaa1ce66888debe47c23ab5a5eeb0780107eabb78c06dc9e7d"
+      },
+      "reach": [
+        "Read gmail.googleapis.com, and write to it after you press Send",
+        "Sign in with Google",
+        "Read with the mail connection, and act with it after you press Send",
+        "Use your AI, up to 100 times a day",
+        "Read Leads in CRM, and run \"Add note\"",
+        "Read Deals in CRM, and run \"Add a deal\"",
+        "Read Issues, and run \"Offer as an issue\"",
+        "Let agents read Mail in Inbox",
+        "Let agents run \"Reply\" on Mail in Inbox",
+        "Send you notifications",
+        "Read tickets",
+        "Create tickets",
+        "Let agents use \"Search mail\"",
+        "Let agents use \"Read thread\"",
+        "Let agents use \"Write mail\""
+      ],
+      "reads": [
+        "Your mail, read every 15 minutes",
+        "The CRM's leads beside a message, when the CRM is there",
+        "When you turn them on, each new thread, for a summary, a notification when it is important and a reply drafted to send from the app"
+      ],
+      "work": [
+        "build",
+        "sell",
+        "support",
+        "company",
+        "other"
+      ],
+      "source": "mail"
+    },
+    {
+      "id": "calendar",
+      "name": "Calendar",
+      "icon": "calendar-days",
+      "description": "Your week and your day, clashes flagged, invites you send from the app, other time zones beside your hours, and a Calls room for a meeting with a contact.",
+      "files": {
+        "app.toml": "f0fac5ca1c6a50cbb5eb4ea0f08adc5d951b6ba1f58393e618cf58cacc716c3b",
+        "jobs/briefing.js": "4f151c730dbc9349d21d1762fd02e1c8bb1e0582ce0b966eb13abb68b9c397eb",
+        "jobs/create_event.js": "b310f96cd7be4ff66c914fdd24ae6034204d1dfe6f885dc46f57af613b46e5a6",
+        "jobs/sync.js": "71aaa3410eeffdaf9aa1f8ebae28a9ae336bf5e72508c66a921c952b82eb9696",
+        "migrations/001_calendar.sql": "01badbb59db43a849e0366f887956db9fc92bf98c7327f7c66521c88666029df",
+        "migrations/002_accounts.sql": "9bd67073d807b1e662d37f06de185f5aaf7d314a7465aefbcfce4c9c9426ad88",
+        "migrations/003_crm_meetings.sql": "ded5fd9d4f8a15b8e0d9b87c2520f18e218cc4bbfdedd9bb297f75d106b6161f",
+        "migrations/004_days.sql": "29d27e82c0e8fea350fa319dc53e871c882926962e034cad970da204bc69c33b",
+        "ui/app.js": "f83028baae0a5f8d048bf8a0c0c908eb113598fca29f55601e5554fa2508d3ff",
+        "ui/days.js": "dca846c458be7bd7a70dd6a2b7d61c50e2fc13a06758b5b80e2f4c7064377d0a",
+        "ui/index.html": "9a7160e866d9bc3aa450f476d17cbde00673ec7d7ca4297279fbac56e478c4c0",
+        "ui/invite.js": "9a24af2e3f202dbc5a4902b0644dee98d1ee6680e114ec668567764a721b8254",
+        "ui/lang.js": "cd69df0a8418518c3dedb9ad116152065b3653b1cdbd367486c815ec47283dbb",
+        "ui/panel.js": "3542c8774a09250b3ff56fa6e8b1bd0ac138597bba90b6e30c6a34deb55feab3",
+        "ui/people.js": "e8bc475e191f93ede3f605bd25f774a4713262def3e0049c61c6a9deb7506cc8",
+        "ui/settings.js": "3ab077207b9b9adfcf6ab86bee471afd080e7492f8f25ec4d6fb196567c3041e",
+        "ui/style.css": "fa1bd14b9a66826d8c962c89877331962baa9a5cc4a4293b19571f69fee82bcc",
+        "ui/util.js": "e222112894058ea3e15899723a98ef1f106d82072e0a88762c94e68218880945",
+        "ui/views.js": "f5c05a640fda30465e89d61610d37b63846a3830e2a4b6cdf4f4c75fd3743b22",
+        "ui/zones.js": "ad488e548e7d621f7ef13fa342578774e0771b1871ad82c0ed8ee39aa4196e2e"
+      },
+      "reach": [
+        "Read www.googleapis.com, and write to it after you press Send",
+        "Sign in with Google",
+        "Read with the calendar connection, and act with it after you press Send",
+        "Use your AI, up to 100 times a day",
+        "Read Leads in CRM, and run \"Add note\"",
+        "Run \"Open a room\" on Rooms in Calls",
+        "Let agents read Events in Calendar",
+        "Send you notifications",
+        "Let agents use \"Create event\""
+      ],
+      "reads": [
+        "Your calendar, read every 15 minutes",
+        "The CRM's leads, to mark the guests you know and file your meetings with them on their timeline",
+        "When you turn it on, today's events, for a briefing each morning"
+      ],
+      "work": [
+        "build",
+        "sell",
+        "company",
+        "other"
+      ],
+      "source": "calendar"
+    },
+    {
+      "id": "messaging",
+      "name": "Messaging",
+      "icon": "message-square",
+      "description": "Your WhatsApp chats, the ones waiting for your reply first, with the CRM's contact, their mail and their meetings beside each chat.",
+      "files": {
+        "app.toml": "51e5dcff3d2e00241e2faac7e963f298555373ed92da9734a85eb2dbb234d647",
+        "jobs/assist.js": "7e8e1427c0e524b6066057ee5d57729884114d36c2445aa213a0bdec92361c0b",
+        "jobs/sync.js": "f45a327893c6746a904be7405fc32f84aa4b494719e905e44961a661d0654ae9",
+        "migrations/001_messaging.sql": "65fdbb0dea0c78dd167bd57ec4bc2c26ff04ee47c4a7648a3508ce94266faa26",
+        "migrations/002_messages.sql": "17846bc3fe16705c7f06fef4db6b32bb0a34a865e50678c98ad826fe3c5dcd5d",
+        "ui/app.js": "18d3771f3d49c609eb16e6fbf58a72f31776408e753f1db3e877578bfe572cd3",
+        "ui/avatar.js": "8128f16205a87fd8931e2aae560ac5d722301dbc650ac1d54867c2cd16375098",
+        "ui/chat.js": "432997f3405aa43822de9be53825fc23fc5212a2db9a8520e895884e37b60b79",
+        "ui/index.html": "69b3af78c236c39217e9becd6105d061cccdd7da2dcb2ddc33750d2254ac5f0d",
+        "ui/lang.js": "e92fcb81b1ca5bde662ce14b88e4ff5555fb247f230b4e7cc4e30f9e35c7de0a",
+        "ui/send.js": "27df98bdb2b318ea3960b53c070746ba9fa8334c01941dc6bdfb2761907f0202",
+        "ui/side.js": "6ffdda144b067dc23ecfd36a84a969d56d480d8ae8157093d2504d4898fd59f6",
+        "ui/style.css": "04615aa4e7a1d111db44e707085849a0636359c4555627ce728bcbf8de178f72",
+        "ui/write.js": "76f5fd19292b3f4d2b4b6332bee17c255a2c2b6ca28f79967d71e073e931d2c0"
+      },
+      "reach": [
+        "Use \"List chats\" of whatsapp",
+        "Use \"List messages\" of whatsapp",
+        "Use \"Send message\" of whatsapp, and act with it after you press Send",
+        "Use \"Create event\" of the calendar connection, and act with it after you press Send",
+        "Use your AI, up to 100 times a day",
+        "Read Leads in CRM, and run \"Add note\"",
+        "Read Deals in CRM, and run \"Add a deal\"",
+        "Read Issues, and run \"Offer as an issue\"",
+        "Read Mail in Inbox",
+        "Read Events in Calendar",
+        "Let agents read Chats in Messaging",
+        "Create tickets",
+        "Start chats with agents",
+        "Send you notifications"
+      ],
+      "reads": [
+        "Your WhatsApp chats, read every 5 minutes, and a chat's last messages as it opens",
+        "The CRM's leads, the Inbox's mail and the Calendar's events, beside each chat",
+        "When you turn it on, each chat waiting for your reply, for a summary and the meetings it proposes"
+      ],
+      "work": [
+        "sell",
+        "support",
+        "company"
+      ],
+      "source": null
+    },
+    {
+      "id": "calls",
+      "name": "Calls",
+      "icon": "video",
+      "description": "A room for each call, on Jitsi or a call service of yours, with notes filed in the CRM and next steps offered to Issues.",
+      "files": {
+        "app.toml": "0864928d1574ec003b0a149ef35ce31aed3eed95845aedebeeeb8ca9b1a37e44",
+        "jobs/log_notes.js": "e0853ebde9e18f151a7fef708af1814ccb17c61bd08a29200f9df166672bb23a",
+        "jobs/open_room.js": "6afe8c781600cc8ad0d33b0bd044363ec469d5fc5611553289518a1c8fd3338a",
+        "migrations/001_calls.sql": "0b87df8a8f47e5f766fd6ab4d6476c8d65e18ec75d0ef1488f0b77a517d429c5",
+        "migrations/002_lines.sql": "f6ce81988558a4996b4967358f93db177afa8774b360b858f065da72213628b3",
+        "ui/app.js": "233d7f9c671da3e6b9b63e3a2e62fad017367f9bb4fff6ba16921770e56a4bf1",
+        "ui/form.js": "f577e9bd28e309288d449add36991d9ea18bd8956d75fdfe72595190e740bc4a",
+        "ui/index.html": "a66c1fc2b425b255f29394547bcf67d747c393248fdbc07f5a0faf1676f1edae",
+        "ui/lang.js": "0c78c1b390773c57e1b95ec3f9e91f36dbd5bd702de9427d17f56888f2f3071c",
+        "ui/lines.js": "ff620c0727461018d6ef5d4d5d00e80bc7501052981dca4f1b3a57656701bcd8",
+        "ui/notes.js": "d2d32cefcd176136b6eb91206d0ffc2fea9f5f859a983dfccdcc3f523dd33481",
+        "ui/room.js": "19c70934b620ec8b336b137d426f7ade76cfdb10439d45ecf49cc91dcdd18945",
+        "ui/rooms.js": "39cedcf35eda38bbd8e11b3df09fb08b9cbd7859cddc42bcce07c88190d37f12",
+        "ui/settings.js": "21c10ea722991f6093d5ccc4dc032b6a4cf419d8a40760ed7c63fd66c72740a7",
+        "ui/style.css": "a99ab520ca4a48f2d02369c6eb1306f7330e415b7815281e728fdeb64988efde",
+        "ui/util.js": "a8a18fe6b9d8d60b714fb74459c26e13c5430b3e7f9a4f39b0db70679d7c6001"
+      },
+      "reach": [
+        "Read Leads in CRM, and run \"Add note\"",
+        "Run \"Offer as an issue\" on Issues",
+        "Let agents read Rooms in Calls",
+        "Let agents run \"Log notes\" on Rooms in Calls",
+        "Let agents use \"Open room\""
+      ],
+      "reads": [
+        "Its own rooms and call notes",
+        "The CRM's leads, to file a call's notes on the contact"
+      ],
+      "work": [
+        "sell",
+        "support",
+        "company"
+      ],
+      "source": null
+    },
+    {
+      "id": "issues",
+      "name": "Issues",
+      "icon": "circle-dot",
+      "description": "What is assigned to you on GitHub, Linear or Jira, with comments you post from the app and next steps other apps offer.",
+      "files": {
+        "app.toml": "62a8c254c24ebbc1a95f23356b9654e024dff7c7e71abc24cf60fdd7134570cf",
+        "jobs/propose.js": "4c8f6f05ef5fb22f9e0d69514ff65047067b0e6307d3eb57cb89c5ef3d16e01a",
+        "jobs/send.js": "49cf774c97820c4cc3a6f3363f3382f7f87fd5ee7d6b39f8e5a83c58a76e7790",
+        "jobs/sync.js": "aa31d93a3dc05c68eababc51d03c64c37d8ea7d53542927e79c9980c44ddd746",
+        "migrations/001_issues.sql": "ee4233e46917040638fce5586e3d17dc49372bdea2f6977986bda40b007bb20c",
+        "migrations/002_leaving.sql": "b5b7378a450070ba418d5db7c32953497d7b8f650d13d3c7625cd04bc525e652",
+        "ui/app.js": "f9e0792dbeb19e2217c622a6c30082c114851e31869c20b36af01c2db160dc76",
+        "ui/create.js": "ead3d9d205dd29839ab90445ec1cc3e5703de2e9766d2b03c0d8bb48a0c636b5",
+        "ui/index.html": "09f4ced9331bc451bca6032735bf08dd0d2537cecdf16a4b3c16e5ccab13b51c",
+        "ui/issue.js": "945171ee748c17cffba17827e61023c5d5baf48771439485a01053b0da2c1b71",
+        "ui/lang.js": "ee8c9b8fd0cb1ef40038eb0738c72a6c6e63b3b471ee17b43dbfa3e869168d22",
+        "ui/leaving.js": "aab216362a87e3a5c6c0d04d4d8b95c4f947a277b8b7be64c40382d613e00b2d",
+        "ui/offers.js": "5e85d97b73b54f934de93ac727bbaeacbb4a86626bc1919868df6730ffde0128",
+        "ui/settings.js": "aca5f028d442925eab0f2e9fa94c4ef5455437623ad2cabcb498274654860bc0",
+        "ui/style.css": "d7a98933560cd8f54e22d242e17e1f4bd58655b6da497498267a0e08e3f0ddcc"
+      },
+      "reach": [
+        "Read with the issues connection, and act with it after you press Send",
+        "Let agents read Issues",
+        "Let agents run \"Comment\" on Issues",
+        "Let agents use \"Create issue\"",
+        "Let agents use \"Offer issue\""
+      ],
+      "reads": [
+        "What is assigned to you on GitHub, Linear or Jira, read every 30 minutes"
+      ],
+      "work": [
+        "build",
+        "company"
+      ],
+      "source": "github"
+    },
+    {
+      "id": "home",
+      "name": "Home",
+      "icon": "house",
+      "description": "One list of what waits on you across your apps: unread mail, invites, follow ups, issues, WhatsApp chats and tickets waiting on you.",
+      "files": {
+        "app.toml": "b1381d9d704698dfc89619a5ca8ccfce0ec77d9c6ccaf4af578f6ccb02f6ed2d",
+        "jobs/gather.js": "ced69cfb896115a5897c49bb33900161100df46939ef9cf5b4b6dd54f282afe7",
+        "migrations/001_home.sql": "795d0a4b5be3016642f88b4ef8e126269ebbfe234d5301d3e4405d3aa2bb9e44",
+        "migrations/002_chats.sql": "ac21022f65f43c90c3715cc290ea4c648edf3d3faa5c50430edbf4fa1bc73104",
+        "migrations/003_seen.sql": "d8d98d6238f38a31518a5da6f539c55d4154ce65df4fe5ddc66b07aa88b1ae19",
+        "migrations/004_since.sql": "153ad9843528084ddc2cee56c37ee3b1cce8f3be0f2b18d9fbe327058b39f103",
+        "ui/app.js": "3a407a4b02ea80eb4dbec8272137a85de7e3d9aafa6d2046bf274566ff0316aa",
+        "ui/detail.js": "2db954bf0963fac1a30fde59c27b534a3f6d30c44933a26683a07b31167d04f8",
+        "ui/index.html": "86ad6752cd52305f225645ebe2c23c5cbc9c1007f5c78bfbe7bbfef626afb01f",
+        "ui/lang.js": "19b499b6b14c841ee337234e276518356d4a6f16713200b4dddc3d70eb68bd49",
+        "ui/store.js": "d9717db8a07949a3897e70833e04a0ff8ae20f67499c40148dce7dbf72277abe",
+        "ui/style.css": "eebf1198a16fbae57db855280963d19d058f1da150f1f614fa31fb5988eea76b"
+      },
+      "reach": [
+        "Read Mail in Inbox",
+        "Read Events in Calendar",
+        "Read Deals in CRM, and run \"Add a deal\"",
+        "Read Issues, and run \"Offer as an issue\"",
+        "Read Chats in Messaging",
+        "Read tickets",
+        "Create tickets"
+      ],
+      "reads": [
+        "The unread mail of the Inbox, the invites of the Calendar, the CRM's deals with no reply for a while, the open issues of Issues and the direct chats of Messaging waiting for your reply, every 10 minutes, when the board has those apps",
+        "The board's tickets waiting on you"
+      ],
+      "work": [
+        "build",
+        "sell",
+        "support",
+        "company",
+        "other"
+      ],
+      "first": true,
+      "source": null
+    }
+  ]
+}

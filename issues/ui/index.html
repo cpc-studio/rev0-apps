@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Issues</title>
+  <link rel="stylesheet" href="rev0:kit.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="split">
+    <main class="main k-holds">
+      <div class="k-tools">
+        <label class="field"><input id="search" type="search" placeholder="Search issues" aria-label="Search issues"></label>
+        <span id="part"></span>
+        <button id="refresh" type="button" class="btn ghost ico"></button>
+      </div>
+      <div id="notice"></div>
+      <div id="view"></div>
+    </main>
+    <aside id="panel" class="side wide" aria-label="Issue" hidden></aside>
+  </div>
+  <script src="rev0:kit.js"></script>
+  <script src="lang.js"></script>
+  <script src="settings.js"></script>
+  <script src="app.js"></script>
+  <script src="leaving.js"></script>
+  <script src="issue.js"></script>
+  <script src="offers.js"></script>
+  <script src="create.js"></script>
+  <script>Issues.start()</script>
+</body>
+</html>

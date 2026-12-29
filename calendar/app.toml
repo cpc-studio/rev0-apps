@@ -1,0 +1,111 @@
+id = "calendar"
+name = "Calendar"
+icon = "calendar-days"
+description = "Your week and your day, clashes flagged, invites you send from the app, other time zones beside your hours, and a Calls room for a meeting with a contact."
+app_page = true
+migrations = ["migrations/001_calendar.sql", "migrations/002_accounts.sql", "migrations/003_crm_meetings.sql", "migrations/004_days.sql"]
+
+[page]
+entry = "ui/index.html"
+
+# Changed in the app's Settings; the page reads it with settings.get.
+[[settings]]
+key = "sunday_first"
+label = "Start the week on Sunday"
+type = "boolean"
+default = false
+
+# The app's agent, off until you turn it on here.
+[[settings]]
+key = "daily_briefing"
+label = "Send a briefing of the day each morning at 7:30"
+type = "boolean"
+default = false
+
+[[jobs]]
+id = "sync"
+file = "jobs/sync.js"
+trigger = { every = 15 }
+
+[[jobs]]
+id = "refresh"
+file = "jobs/sync.js"
+trigger = "button"
+
+# The days somebody looks at that no read covers yet: { from, to, only } in milliseconds.
+[[jobs]]
+id = "read-days"
+file = "jobs/sync.js"
+trigger = "button"
+
+[[jobs]]
+id = "briefing"
+file = "jobs/briefing.js"
+trigger = { daily = "07:30" }
+
+# Agents: the tool create_event. Asked for in a chat with you, the event is made at once;
+# an agent working on its own leaves it as a draft in the app for your Send.
+[[jobs]]
+id = "create-event"
+file = "jobs/create_event.js"
+trigger = "tool"
+
+[[shares]]
+name = "events"
+label = "Events"
+fields = [
+  { name = "id", type = "text" },
+  { name = "title", type = "text" },
+  { name = "start_at", type = "datetime", label = "Starts" },
+  { name = "end_at", type = "datetime", label = "Ends" },
+  { name = "location", type = "text" },
+  { name = "organizer", type = "text" },
+  { name = "attendees", type = "text", label = "Guests" },
+  { name = "account", type = "text" },
+  { name = "series", type = "text" },
+  { name = "waits", type = "boolean", label = "Waits for your answer" },
+]
+key = "id"
+title = "title"
+read = "SELECT id, title, start_at, end_at, location, organizer, attendees, account, series, waits FROM meeting ORDER BY starts"
+search = ["title", "location", "organizer", "attendees"]
+link = "/events/{key}"
+agents = true
+
+[[tools]]
+name = "create_event"
+description = "Put an event in the human's calendar through the calendar connection of the Calendar app, guests invited. When the human asked for it in this chat, the event is created at once; otherwise it waits in the app as a draft for the human's Send. Set meet to true to add a Google Meet link. Times are the human's own local time unless they carry an offset. The app reads the calendar from a month back to three months ahead; find_records finds those events."
+job = "create-event"
+params = { type = "object", properties = { title = { type = "string", description = "The event's title." }, start = { type = "string", description = "When it starts, a local date time such as 2026-12-18T10:30:00." }, end = { type = "string", description = "When it ends, the same way." }, guests = { type = "array", items = { type = "string" }, description = "The guests' emails." }, description = { type = "string" }, location = { type = "string" }, meet = { type = "boolean", description = "Add a Google Meet video link to the event." }, again = { type = "boolean", description = "Make it once more though the same event was made before: the human deleted it and wants it back." } }, required = ["title", "start", "end"] }
+
+# The sync files each meeting with a CRM contact on that contact's timeline (Add note).
+[[uses]]
+share = "crm.leads"
+read = true
+actions = ["add_note"]
+
+[[uses]]
+share = "calls.rooms"
+read = false
+actions = ["open"]
+
+[reach]
+rights = ["notify"]
+
+# The briefing's one model call a day; the board's own daily limit is what caps it.
+[reach.ai]
+daily = 1000
+
+[[reach.sites]]
+origin = "https://www.googleapis.com"
+mode = "ask"
+
+[[reach.sign_ins]]
+provider = "google"
+multiple = true
+scopes = ["https://www.googleapis.com/auth/calendar"]
+hosts = ["www.googleapis.com"]
+
+[[reach.tools]]
+role = "calendar"
+mode = "ask"

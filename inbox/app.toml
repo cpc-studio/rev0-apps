@@ -1,0 +1,189 @@
+id = "inbox"
+name = "Inbox"
+icon = "inbox"
+description = "Your mail, read every 15 minutes, with replies you send from the app and the CRM's contact beside each message."
+app_page = true
+migrations = ["migrations/001_inbox.sql", "migrations/002_assistant.sql", "migrations/003_accounts.sql", "migrations/004_views.sql", "migrations/005_whole_mail.sql", "migrations/006_newest_mail.sql", "migrations/007_plain_previews.sql"]
+
+[page]
+entry = "ui/index.html"
+
+# Changed in the app's Settings; the sync job reads it with settings.get. The first read goes
+# back thirty days, unless the search says itself how far.
+[[settings]]
+key = "query"
+label = "Mail to read, as a Gmail search (rev0 only reads and sends)"
+type = "text"
+default = "in:inbox"
+
+# The app's agent, each part off until you turn it on here. It reads new mail every 30
+# minutes, with one call of the board's model a thread.
+[[settings]]
+key = "summaries"
+label = "Summarize new mail"
+type = "boolean"
+default = false
+
+[[settings]]
+key = "triage"
+label = "Notify me of important mail"
+type = "boolean"
+default = false
+
+[[settings]]
+key = "draft_replies"
+label = "Draft replies to mail that needs one, ready to send"
+type = "boolean"
+default = false
+
+[[jobs]]
+id = "sync"
+file = "jobs/sync.js"
+trigger = { every = 15 }
+
+[[jobs]]
+id = "refresh"
+file = "jobs/sync.js"
+trigger = "button"
+
+# The CRM's people by address, for Focus and the panel beside a mail.
+[[jobs]]
+id = "contacts"
+file = "jobs/contacts.js"
+trigger = { every = 60 }
+
+[[jobs]]
+id = "contacts-changed"
+file = "jobs/contacts.js"
+trigger = { on_share_change = "crm.leads" }
+
+[[jobs]]
+id = "assist"
+file = "jobs/assist.js"
+trigger = { every = 30 }
+
+# Draft with AI in an open thread: one call of the board's model, the reply put in the reply
+# box for you to change and send.
+[[jobs]]
+id = "draft"
+file = "jobs/draft.js"
+trigger = "button"
+
+# Agents: the tools search_mail, read_thread and write_mail, and the action "reply" on a
+# thread. Asked for in a chat with you, a mail goes at once; otherwise it waits as a draft for
+# your Send.
+[[jobs]]
+id = "search-mail"
+file = "jobs/mail_tool.js"
+trigger = "tool"
+
+[[jobs]]
+id = "read-thread"
+file = "jobs/mail_tool.js"
+trigger = "tool"
+
+[[jobs]]
+id = "write-mail"
+file = "jobs/mail_tool.js"
+trigger = "tool"
+
+[[jobs]]
+id = "reply"
+file = "jobs/mail_tool.js"
+trigger = "action"
+
+[[shares]]
+name = "threads"
+label = "Mail"
+fields = [
+  { name = "id", type = "text" },
+  { name = "subject", type = "text" },
+  { name = "from_name", type = "text", label = "From" },
+  { name = "from_email", type = "email", label = "Address" },
+  { name = "last_at", type = "datetime", label = "Last message" },
+  { name = "unread", type = "boolean" },
+  { name = "snippet", type = "text" },
+  { name = "summary", type = "text" },
+  { name = "important", type = "boolean" },
+  { name = "people", type = "text", label = "People on it" },
+  { name = "labels", type = "text" },
+  { name = "account", type = "text" },
+  # The next move is yours: the very rule of the app's badge.
+  { name = "waits", type = "boolean", label = "Waits on you" },
+  # When somebody last wrote, or when the reminder came due.
+  { name = "waits_since", type = "datetime", label = "Waits since" },
+]
+key = "id"
+title = "subject"
+read = """
+SELECT id, subject, from_name, from_email, last_at, fresh AS unread, snippet, summary,
+  important = 1 AS important, people, labels, account, waits,
+  CASE WHEN waits THEN max(CASE WHEN fresh THEN coalesce(nullif(last_in_at, ''), last_at) ELSE '' END,
+    CASE WHEN due AND coalesce(seen_at, '') < remind_at THEN remind_at ELSE '' END) END AS waits_since
+FROM line ORDER BY last_at DESC
+"""
+search = ["subject", "from_name", "from_email", "snippet", "people"]
+link = "/threads/{key}"
+agents = true
+
+[[shares.actions]]
+name = "reply"
+label = "Reply"
+job = "reply"
+agents = true
+params = { type = "object", properties = { body = { type = "string", description = "The reply's text. Asked for by the human in this chat it goes at once; otherwise it waits as a draft for the human's Send." }, reply_all = { type = "boolean", description = "True answers everybody on the mail; without it only the person who wrote is answered." } }, required = ["body"] }
+
+[[tools]]
+name = "search_mail"
+description = "Search the human's mail through the Inbox app's mail connection, as Gmail searches (from:ada newer_than:30d). Answers the threads found, with their ids for read_thread. find_records finds the mail the app already keeps, without a search."
+job = "search-mail"
+params = { type = "object", properties = { query = { type = "string", description = "A Gmail search." }, limit = { type = "integer", description = "How many threads, 10 by default, 25 at most." } }, required = ["query"], additionalProperties = false }
+
+[[tools]]
+name = "read_thread"
+description = "Read every message of one mail thread through the Inbox app's mail connection. To reply, call the action Reply of its record in the Inbox's Mail share: asked for by the human in this chat it goes at once, otherwise it waits as a draft for the human's Send."
+job = "read-thread"
+params = { type = "object", properties = { thread_id = { type = "string", description = "The thread's id: a record's key, or an id search_mail answered." } }, required = ["thread_id"], additionalProperties = false }
+
+[[tools]]
+name = "write_mail"
+description = "Write a new mail from the Inbox app, from the account named or its first one. Asked for by the human in this chat it goes at once; otherwise it waits as a draft for the human's Send. To answer a mail, call the action Reply of its record instead."
+job = "write-mail"
+params = { type = "object", properties = { to = { type = "array", items = { type = "string" }, description = "The addresses it goes to." }, cc = { type = "array", items = { type = "string" }, description = "Copies." }, subject = { type = "string" }, body = { type = "string", description = "The mail's text." }, from = { type = "string", description = "The address it leaves from, when the Inbox has several accounts." } }, required = ["to", "subject", "body"], additionalProperties = false }
+
+[[uses]]
+share = "crm.leads"
+read = true
+actions = ["add_note"]
+
+# Convert to: a thread becomes a deal in the CRM or an issue offered in Issues, each linked
+# back to it, or a ticket (tickets.create) that mentions it.
+[[uses]]
+share = "crm.deals"
+read = true
+actions = ["add"]
+
+[[uses]]
+share = "issues.issues"
+actions = ["propose"]
+
+[reach]
+rights = ["notify", "tickets.read", "tickets.create"]
+
+# The agent's calls of the board's model; the board's own daily limit is what caps them.
+[reach.ai]
+daily = 1000
+
+[[reach.sites]]
+origin = "https://gmail.googleapis.com"
+mode = "ask"
+
+[[reach.sign_ins]]
+provider = "google"
+multiple = true
+scopes = ["https://www.googleapis.com/auth/gmail.modify"]
+hosts = ["gmail.googleapis.com"]
+
+[[reach.tools]]
+role = "mail"
+mode = "ask"

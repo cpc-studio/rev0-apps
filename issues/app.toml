@@ -1,0 +1,148 @@
+id = "issues"
+name = "Issues"
+icon = "circle-dot"
+description = "What is assigned to you on GitHub, Linear or Jira, with comments you post from the app and next steps other apps offer."
+app_page = true
+migrations = ["migrations/001_issues.sql", "migrations/002_leaving.sql"]
+
+[page]
+entry = "ui/index.html"
+
+# Changed in the app's Settings; the page and the jobs read them with settings.get.
+# GitHub uses repo; Linear uses team; Jira uses jira_site and project. An empty service is
+# the one this app is connected to.
+[[settings]]
+key = "service"
+label = "Where your issues live: github, linear or jira"
+type = "text"
+default = ""
+
+[[settings]]
+key = "repo"
+label = "GitHub repository for new issues (owner/name)"
+type = "text"
+default = ""
+
+[[settings]]
+key = "team"
+label = "Linear team for new issues"
+type = "text"
+default = ""
+
+[[settings]]
+key = "jira_site"
+label = "Jira site or cloud id (yoursite.atlassian.net)"
+type = "text"
+default = ""
+
+[[settings]]
+key = "project"
+label = "Jira project key for new issues"
+type = "text"
+default = ""
+
+[[jobs]]
+id = "sync"
+file = "jobs/sync.js"
+trigger = { every = 30 }
+
+[[jobs]]
+id = "refresh"
+file = "jobs/sync.js"
+trigger = "button"
+
+[[jobs]]
+id = "comment"
+file = "jobs/send.js"
+trigger = "button"
+
+[[jobs]]
+id = "create"
+file = "jobs/send.js"
+trigger = "button"
+
+[[jobs]]
+id = "propose"
+file = "jobs/propose.js"
+trigger = "action"
+
+# Agents: the share action "comment" and the tools create_issue and offer_issue run the
+# app's own files, so what an agent asked in a chat with you sends goes at once, and an agent on its own leaves a draft.
+[[jobs]]
+id = "comment-on"
+file = "jobs/send.js"
+trigger = "action"
+
+[[jobs]]
+id = "create-issue"
+file = "jobs/send.js"
+trigger = "tool"
+
+[[jobs]]
+id = "offer-issue"
+file = "jobs/propose.js"
+trigger = "tool"
+
+[[shares]]
+name = "issues"
+label = "Issues"
+fields = [
+  { name = "id", type = "text" },
+  { name = "title", type = "text" },
+  { name = "state", type = "text" },
+  { name = "url", type = "url" },
+  { name = "project", type = "text" },
+  { name = "updated_at", type = "datetime", label = "Updated" },
+  { name = "waits", type = "boolean", label = "Waits for you" },
+]
+key = "id"
+title = "title"
+read = "SELECT id, title, state, url, project, updated_at, waits FROM issue ORDER BY updated_at DESC"
+search = ["title", "project"]
+link = "/issues/{key}"
+agents = true
+
+[[shares.actions]]
+name = "propose"
+label = "Offer as an issue"
+job = "propose"
+params = { type = "object", properties = { title = { type = "string" }, body = { type = "string" }, source = { type = "string" }, record = { type = "string", description = "The record it came from (record:<app>/<share>/<key>): the offer and that record then reference each other." } }, required = ["title"] }
+
+[[shares.actions]]
+name = "comment"
+label = "Comment"
+job = "comment-on"
+agents = true
+params = { type = "object", properties = { body = { type = "string", description = "The comment, in markdown. Asked for by the human in this chat it is posted at once; otherwise it waits as a draft for the human's Send." } }, required = ["body"] }
+
+# What other apps offered, so an offer and the mail or call it came from reference each other.
+[[shares]]
+name = "offers"
+label = "Offered"
+fields = [
+  { name = "id", type = "number" },
+  { name = "title", type = "text" },
+  { name = "status", type = "text" },
+  { name = "source", type = "text" },
+]
+key = "id"
+title = "title"
+read = "SELECT id, title, status, source FROM proposal"
+search = ["title", "source"]
+link = "/offered/{key}"
+
+[[tools]]
+name = "create_issue"
+description = "Create an issue on the service this app is connected to (GitHub, Linear or Jira), in the repository, team or project its Settings name. When the human asked for it in this chat, it is created at once; otherwise it waits in the Issues app as a draft for the human's Send. To only suggest one for the human to look at first, use offer_issue instead."
+job = "create-issue"
+params = { type = "object", properties = { title = { type = "string", description = "The issue's title." }, body = { type = "string", description = "The issue's description, in markdown." } }, required = ["title"] }
+
+[[tools]]
+name = "offer_issue"
+description = "Offer a next step as an issue: it shows in the Issues app under Offered, where the human creates it or dismisses it. Nothing is sent anywhere."
+job = "offer-issue"
+params = { type = "object", properties = { title = { type = "string", description = "The issue's title." }, body = { type = "string", description = "What it is about, in markdown." }, source = { type = "string", description = "Where it came from, such as the chat's title, in a few words." } }, required = ["title"] }
+
+[[reach.tools]]
+role = "issues"
+mode = "ask"
