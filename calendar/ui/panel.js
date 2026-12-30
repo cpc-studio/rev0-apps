@@ -1,5 +1,5 @@
-/* Calendar app: an event's details beside the days, with its guests, its CRM contact and a
-   Calls room. Uses window.Cal and the bridge, rev0. */
+/* Calendar app: an event's details beside the days, with its guests and its CRM
+   contact. Uses window.Cal and the bridge, rev0. */
 ;(function () {
   "use strict"
   var Cal = window.Cal
@@ -47,7 +47,6 @@
   function html(e) {
     var who = Cal.people.withWho(e)
     var contact = who && Cal.people.of(who.email)
-    var name = who && (who.name || (contact && contact.title) || who.email)
     return '<div class="col g16"><div class="row top"><span class="dot sq lead" style="--c:' + kit.color(Cal.tone(e)) + '"></span>' +
       '<h2 class="name sp">' + esc(e.title) + "</h2>" + kit.button({ icon: "x", kind: "ghost", title: T("Close"), attrs: { "data-close": true } }) + "</div>" +
       '<dl class="kv"><dt title="' + T("When") + '">' + kit.icon("clock") + "</dt><dd>" + esc(Cal.whenText(e)) + "</dd>" +
@@ -56,7 +55,6 @@
       (e.account ? '<dt title="' + T("Account") + '">' + kit.icon("calendar-days") + "</dt><dd>" + esc(e.account) + "</dd>" : "") + "</dl>" +
       (Cal.quietText(e) ? '<p class="quiet">' + esc(Cal.quietText(e)) + "</p>" : "") +
       (e.clash ? '<div class="notice clash">' + kit.icon("triangle-alert") + "<span>" + esc(T("Clashes with {events}", { events: e.clashWith.join(", ") })) + "</span></div>" : "") +
-      (who ? kit.button({ label: T("Open a Calls room"), icon: "video", kind: "pri", title: T("With {name}", { name: name }), attrs: { "data-room": true } }) : "") +
       (contact ? contactCard(contact) : "") + guests(e) +
       (Cal.people.note ? '<p class="quiet">' + esc(Cal.people.note) + "</p>" : "") +
       (e.description ? '<section class="col g8"><h3 class="lab">' + T("Notes") + '</h3><p class="words">' + esc(e.description) + "</p></section>" : "") +
@@ -72,31 +70,11 @@
     Cal.people.lookUp(e).then(function (found) { if (found && shown === e) Cal.draw() })
   }
 
-  /** Opens (or reopens) the event's Calls room, then the Calls app on it. */
-  function openRoom(e, button) {
-    var who = Cal.people.withWho(e) || {}
-    var room = "cal-" + Cal.hash(e.id)
-    button.disabled = true
-    rev0.call("shares.call", {
-      share: "calls.rooms",
-      action: "open",
-      params: { room: room, title: e.title, with_name: who.name || who.email || "", with_email: who.email || "", starts_at: e.start.toISOString() },
-    }).then(function () {
-      kit.toast(T("The room is ready"))
-      return rev0.call("open", { url: "/?app=calls&path=/rooms/" + encodeURIComponent(room) })
-    }).catch(function (err) {
-      var code = err && err.code
-      var absent = code === "not_found" || code === "unavailable" || (code === "not_allowed" && /calls/i.test(err.message || ""))
-      trouble(absent ? T("Calls is not installed on this board, so a room cannot be opened.") : T("Opening the Calls room failed: {why}", { why: Cal.say(err) }))
-    }).then(function () { button.disabled = false })
-  }
-
   panel.addEventListener("click", function (ev) {
     var button = ev.target.closest("button")
     if (!button || !shown) return
     var go = null
     if (button.hasAttribute("data-close")) Cal.select(null)
-    else if (button.hasAttribute("data-room")) openRoom(shown, button)
     else if (button.hasAttribute("data-link")) go = shown.url
     else if (button.hasAttribute("data-crm")) go = "/?app=crm&path=/contacts/" + encodeURIComponent(button.getAttribute("data-crm"))
     if (go) rev0.call("open", { url: go }).catch(function (err) { trouble(T("It could not be opened: {why}", { why: Cal.say(err) })) })

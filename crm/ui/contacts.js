@@ -120,7 +120,7 @@
       if (!all) {
         count(0, 0);
         if (search.trim()) return C.noMatch(view, T("No contact matches “{search}”", { search: search.trim() }), function () { search = ""; });
-        view.innerHTML = kit.empty({ icon: "contact", title: T("No contacts yet"), text: T("Add the people you talk to. The Inbox and Calls file mail and calls on them."),
+        view.innerHTML = kit.empty({ icon: "contact", title: T("No contacts yet"), text: T("Add the people you talk to. The Inbox files their mail on them."),
           action: kit.button({ label: T("Add a contact"), icon: "plus", attrs: { "data-act": "first" } }) });
         view.querySelector("button").onclick = function () { C.editContact(null); };
         return;

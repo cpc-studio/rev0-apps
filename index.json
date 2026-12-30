@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "serial": 3,
+  "serial": 4,
   "apps": [
     {
       "id": "crm",
@@ -26,14 +26,14 @@
         "migrations/004_people.sql": "570d0d17a111cd08599978db6223658a80ecb7c8efcf29fbb7a68d58bfbfd2e8",
         "migrations/005_search_numbers_and_waits.sql": "28b231bcc672bd47cc6defc967037f5bef913e770b00a24b54ed3f5d623d3cb9",
         "migrations/006_failed_mail_let_go.sql": "0f6ccc7a11b0e75d8cc418a7781da45814ebd130da5a407b930e214aa19fe214",
-        "ui/app.js": "6b967f2859155cbe9bfb1d90e64e5a4a58626ecaa21c407278ae7b6f3a1528b5",
+        "ui/app.js": "96fe3596d3514e19ff21ec0a0e6f9e7264c14755a49ac1cdc1b450f6ae8a888f",
         "ui/companies.js": "dd3c65cb02fbdec297e8548ee4ae8c395ec61406f1d5621896471f36baa27667",
-        "ui/contacts.js": "a255927ab1c5cab9b3a7c6acde9ee9a983ff7671562c8a743bf5b293e5b3dbe8",
+        "ui/contacts.js": "a0cb2672f827231d8ed8da56432339b806aeda67e10e58107120cf24ba51022c",
         "ui/deals.js": "aa6fe09c3a046f04d118a6277297d4a9601cc4e3b905e004b25a09df0e871dc7",
         "ui/followups.js": "82a0b03e74a6fb23a7b3b4c88580134a87e86ce6c340e953a5b357355c061a4f",
         "ui/form.js": "1a6ddb6e44d195562bedbebc789449321b366b44fca48854b59f138f64227018",
         "ui/index.html": "d314d9dcbcb5a547b72c4997534d3291898a58e5526b8eb86df7fc839e8b473a",
-        "ui/lang.js": "2636f5d5d57431cb6d5b49e7528bd4f6da106076d8544323c9dc99cb0ab8c2c0",
+        "ui/lang.js": "64adf067e466c52bc7b60391fccc9dfdab5c027ea54093c0c94029a141a2e183",
         "ui/list.js": "fdc7bf59f10fd5cff291a6a045f6a79bee6176e618b6ece004f10f6fffaa618c",
         "ui/money.js": "a91c9b1ab6d44de547c441ef54dc43339d5a260a7d9ed16c7b8dbbd4f80a0e6a",
         "ui/people.js": "18742726b0b425ea74feb99c8f9580d06062c447670a36e3c0dccf61eec9693c",
@@ -143,9 +143,9 @@
       "id": "calendar",
       "name": "Calendar",
       "icon": "calendar-days",
-      "description": "Your week and your day, clashes flagged, invites you send from the app, other time zones beside your hours, and a Calls room for a meeting with a contact.",
+      "description": "Your week and your day, clashes flagged, invites you send from the app, and other time zones beside your hours.",
       "files": {
-        "app.toml": "f0fac5ca1c6a50cbb5eb4ea0f08adc5d951b6ba1f58393e618cf58cacc716c3b",
+        "app.toml": "e7a796d7f4cc97b931cad3b74db7e6cc3da87909fa991f37e3bdbde2343aafbc",
         "jobs/briefing.js": "4f151c730dbc9349d21d1762fd02e1c8bb1e0582ce0b966eb13abb68b9c397eb",
         "jobs/create_event.js": "b310f96cd7be4ff66c914fdd24ae6034204d1dfe6f885dc46f57af613b46e5a6",
         "jobs/sync.js": "71aaa3410eeffdaf9aa1f8ebae28a9ae336bf5e72508c66a921c952b82eb9696",
@@ -157,8 +157,8 @@
         "ui/days.js": "dca846c458be7bd7a70dd6a2b7d61c50e2fc13a06758b5b80e2f4c7064377d0a",
         "ui/index.html": "9a7160e866d9bc3aa450f476d17cbde00673ec7d7ca4297279fbac56e478c4c0",
         "ui/invite.js": "9a24af2e3f202dbc5a4902b0644dee98d1ee6680e114ec668567764a721b8254",
-        "ui/lang.js": "cd69df0a8418518c3dedb9ad116152065b3653b1cdbd367486c815ec47283dbb",
-        "ui/panel.js": "3542c8774a09250b3ff56fa6e8b1bd0ac138597bba90b6e30c6a34deb55feab3",
+        "ui/lang.js": "acc707846a96cba6436e4029796c0d023eab9301cee30e801f59e51906eeb878",
+        "ui/panel.js": "c8b07522b22d7f6376c6b8aa74709c1a046906d9fe4fac2926f6aa1617cce62d",
         "ui/people.js": "e8bc475e191f93ede3f605bd25f774a4713262def3e0049c61c6a9deb7506cc8",
         "ui/settings.js": "3ab077207b9b9adfcf6ab86bee471afd080e7492f8f25ec4d6fb196567c3041e",
         "ui/style.css": "fa1bd14b9a66826d8c962c89877331962baa9a5cc4a4293b19571f69fee82bcc",
@@ -172,7 +172,6 @@
         "Read with the calendar connection, and act with it after you press Send",
         "Use your AI, up to 100 times a day",
         "Read Leads in CRM, and run \"Add note\"",
-        "Run \"Open a room\" on Rooms in Calls",
         "Let agents read Events in Calendar",
         "Send you notifications",
         "Let agents use \"Create event\""
@@ -231,47 +230,6 @@
         "Your WhatsApp chats, read every 5 minutes, and a chat's last messages as it opens",
         "The CRM's leads, the Inbox's mail and the Calendar's events, beside each chat",
         "When you turn it on, each chat waiting for your reply, for a summary and the meetings it proposes"
-      ],
-      "work": [
-        "sell",
-        "support",
-        "company"
-      ],
-      "source": null
-    },
-    {
-      "id": "calls",
-      "name": "Calls",
-      "icon": "video",
-      "description": "A room for each call, on Jitsi or a call service of yours, with notes filed in the CRM and next steps offered to Issues.",
-      "files": {
-        "app.toml": "0864928d1574ec003b0a149ef35ce31aed3eed95845aedebeeeb8ca9b1a37e44",
-        "jobs/log_notes.js": "e0853ebde9e18f151a7fef708af1814ccb17c61bd08a29200f9df166672bb23a",
-        "jobs/open_room.js": "6afe8c781600cc8ad0d33b0bd044363ec469d5fc5611553289518a1c8fd3338a",
-        "migrations/001_calls.sql": "0b87df8a8f47e5f766fd6ab4d6476c8d65e18ec75d0ef1488f0b77a517d429c5",
-        "migrations/002_lines.sql": "f6ce81988558a4996b4967358f93db177afa8774b360b858f065da72213628b3",
-        "ui/app.js": "233d7f9c671da3e6b9b63e3a2e62fad017367f9bb4fff6ba16921770e56a4bf1",
-        "ui/form.js": "f577e9bd28e309288d449add36991d9ea18bd8956d75fdfe72595190e740bc4a",
-        "ui/index.html": "a66c1fc2b425b255f29394547bcf67d747c393248fdbc07f5a0faf1676f1edae",
-        "ui/lang.js": "0c78c1b390773c57e1b95ec3f9e91f36dbd5bd702de9427d17f56888f2f3071c",
-        "ui/lines.js": "ff620c0727461018d6ef5d4d5d00e80bc7501052981dca4f1b3a57656701bcd8",
-        "ui/notes.js": "d2d32cefcd176136b6eb91206d0ffc2fea9f5f859a983dfccdcc3f523dd33481",
-        "ui/room.js": "19c70934b620ec8b336b137d426f7ade76cfdb10439d45ecf49cc91dcdd18945",
-        "ui/rooms.js": "39cedcf35eda38bbd8e11b3df09fb08b9cbd7859cddc42bcce07c88190d37f12",
-        "ui/settings.js": "21c10ea722991f6093d5ccc4dc032b6a4cf419d8a40760ed7c63fd66c72740a7",
-        "ui/style.css": "a99ab520ca4a48f2d02369c6eb1306f7330e415b7815281e728fdeb64988efde",
-        "ui/util.js": "a8a18fe6b9d8d60b714fb74459c26e13c5430b3e7f9a4f39b0db70679d7c6001"
-      },
-      "reach": [
-        "Read Leads in CRM, and run \"Add note\"",
-        "Run \"Offer as an issue\" on Issues",
-        "Let agents read Rooms in Calls",
-        "Let agents run \"Log notes\" on Rooms in Calls",
-        "Let agents use \"Open room\""
-      ],
-      "reads": [
-        "Its own rooms and call notes",
-        "The CRM's leads, to file a call's notes on the contact"
       ],
       "work": [
         "sell",

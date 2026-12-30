@@ -6,9 +6,8 @@ The ready made apps of [rev0](https://rev0.codes), one folder per app.
 | --- | --- |
 | `crm` | **CRM**. Contacts, companies and deals in four stages, with follow ups drafted for you. |
 | `inbox` | **Inbox**. Your mail, read every 15 minutes, with replies you send from the app and the CRM's contact beside each message. |
-| `calendar` | **Calendar**. Your week and your day, clashes flagged, invites you send from the app, other time zones beside your hours, and a Calls room for a meeting with a contact. |
+| `calendar` | **Calendar**. Your week and your day, clashes flagged, invites you send from the app, and other time zones beside your hours. |
 | `messaging` | **Messaging**. Your WhatsApp chats, the ones waiting for your reply first, with the CRM's contact, their mail and their meetings beside each chat. |
-| `calls` | **Calls**. A room for each call, on Jitsi or a call service of yours, with notes filed in the CRM and next steps offered to Issues. |
 | `issues` | **Issues**. What is assigned to you on GitHub, Linear or Jira, with comments you post from the app and next steps other apps offer. |
 | `home` | **Home**. One list of what waits on you across your apps: unread mail, invites, follow ups, issues, WhatsApp chats and tickets waiting on you. |
 

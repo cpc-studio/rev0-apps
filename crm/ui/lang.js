@@ -211,8 +211,8 @@ var T = (function () {
     "Add a deal for each opportunity": "Ajoutez une affaire par opportunité",
     "Drag it from Lead to Won as it moves.": "Faites-la glisser de Prospect à Gagné au fil de son avancée.",
     "Keep notes on a contact": "Gardez des notes sur un contact",
-    "Mail filed by the Inbox and calls filed by Calls land there too.":
-      "Les mails classés par la Boîte de réception et les appels classés par Appels y arrivent aussi.",
+    "Mail filed by the Inbox lands there too.":
+      "Les mails classés par la Boîte de réception y arrivent aussi.",
     "Start your CRM": "Démarrez votre CRM",
     "Open deals with no reply for {days} days get a follow up drafted each morning. It is sent when you press Send.":
       "Chaque matin, une relance est rédigée pour les affaires ouvertes sans réponse depuis {days} jours. Elle part quand vous appuyez sur Envoyer.",
@@ -233,8 +233,8 @@ var T = (function () {
     "This deal is not here": "Cette affaire n'est pas ici",
     "Nobody at {name} yet.": "Personne chez {name} pour l'instant.",
     "No contacts yet": "Aucun contact pour l'instant",
-    "Add the people you talk to. The Inbox and Calls file mail and calls on them.":
-      "Ajoutez les personnes avec qui vous échangez. La Boîte de réception et Appels classent leurs mails et leurs appels sur leur fiche.",
+    "Add the people you talk to. The Inbox files their mail on them.":
+      "Ajoutez les personnes avec qui vous échangez. La Boîte de réception classe leurs mails sur leur fiche.",
     "No contact matches “{search}”": "Aucun contact ne correspond à « {search} »",
     "Try fewer letters.": "Essayez avec moins de lettres.",
     "None yet": "Aucune pour l'instant",

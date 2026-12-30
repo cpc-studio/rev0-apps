@@ -1,7 +1,7 @@
 id = "calendar"
 name = "Calendar"
 icon = "calendar-days"
-description = "Your week and your day, clashes flagged, invites you send from the app, other time zones beside your hours, and a Calls room for a meeting with a contact."
+description = "Your week and your day, clashes flagged, invites you send from the app, and other time zones beside your hours."
 app_page = true
 migrations = ["migrations/001_calendar.sql", "migrations/002_accounts.sql", "migrations/003_crm_meetings.sql", "migrations/004_days.sql"]
 
@@ -83,11 +83,6 @@ params = { type = "object", properties = { title = { type = "string", descriptio
 share = "crm.leads"
 read = true
 actions = ["add_note"]
-
-[[uses]]
-share = "calls.rooms"
-read = false
-actions = ["open"]
 
 [reach]
 rights = ["notify"]

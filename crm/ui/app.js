@@ -366,7 +366,7 @@
   var STEPS = [
     ["building-2", T("Add who you work with"), T("Companies first, then their people as contacts.")],
     ["handshake", T("Add a deal for each opportunity"), T("Drag it from Lead to Won as it moves.")],
-    ["notebook-pen", T("Keep notes on a contact"), T("Mail filed by the Inbox and calls filed by Calls land there too.")],
+    ["notebook-pen", T("Keep notes on a contact"), T("Mail filed by the Inbox lands there too.")],
   ];
 
   function intro(view) {
